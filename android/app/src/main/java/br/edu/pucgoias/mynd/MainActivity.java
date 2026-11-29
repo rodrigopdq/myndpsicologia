@@ -11,21 +11,24 @@ import androidx.navigation.NavController;
 import androidx.navigation.fragment.NavHostFragment;
 import androidx.navigation.ui.NavigationUI;
 
-import com.google.android.material.bottomnavigation.BottomNavigationView;
+import br.edu.pucgoias.mynd.databinding.ActivityMainBinding;
 
 public class MainActivity extends AppCompatActivity {
+
+    private ActivityMainBinding binding;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
-        setContentView(R.layout.activity_main);
+        binding = ActivityMainBinding.inflate(getLayoutInflater());
+        setContentView(binding.getRoot());
         ajustarMargensDoSistema();
         configurarNavegacao();
     }
 
     private void ajustarMargensDoSistema() {
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (view, insets) -> {
+        ViewCompat.setOnApplyWindowInsetsListener(binding.getRoot(), (view, insets) -> {
             Insets barras = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             view.setPadding(barras.left, barras.top, barras.right, 0);
             return insets;
@@ -33,11 +36,8 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void configurarNavegacao() {
-        NavHostFragment navHostFragment = (NavHostFragment) getSupportFragmentManager()
-                .findFragmentById(R.id.navHostFragment);
+        NavHostFragment navHostFragment = binding.navHostFragment.getFragment();
         NavController navController = navHostFragment.getNavController();
-
-        BottomNavigationView bottomNavigation = findViewById(R.id.bottomNavigation);
-        NavigationUI.setupWithNavController(bottomNavigation, navController);
+        NavigationUI.setupWithNavController(binding.bottomNavigation, navController);
     }
 }

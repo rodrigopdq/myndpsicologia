@@ -12,4 +12,110 @@
     <string name="titulo_agenda">Minha agenda</string>
     <string name="titulo_sessoes">Minhas sessões</string>
     <string name="titulo_jornada">Minha jornada</string>
+
+    <!-- Login e Cadastro -->
+    <string name="auth_slogan">Seu espaço de cuidado com a mente.</string>
+    <string name="auth_email">E-mail</string>
+    <string name="auth_senha">Senha</string>
+    <string name="auth_entrar">Entrar</string>
+    <string name="auth_sem_conta">Ainda não tem conta?</string>
+    <string name="auth_criar_conta">Criar conta</string>
+    <string name="auth_cadastro_titulo">Crie sua conta</string>
+    <string name="auth_cadastro_subtitulo">Leva menos de um minuto. Seus dados são protegidos e sigilosos.</string>
+    <string name="auth_nome">Nome completo</string>
+    <string name="auth_cpf">CPF</string>
+    <string name="auth_telefone">Celular com DDD</string>
+    <string name="auth_ja_tem_conta">Já tem conta? Entrar</string>
+    <string name="auth_voltar">Voltar</string>
+
+    <!-- Mensagens de validação -->
+    <string name="erro_campo_obrigatorio">Campo obrigatório.</string>
+    <string name="erro_email_invalido">E-mail inválido.</string>
+    <string name="erro_senha_curta">Mínimo de 8 caracteres.</string>
+    <string name="erro_nome_curto">Informe o nome completo.</string>
+    <string name="erro_cpf_invalido">CPF inválido.</string>
+    <string name="erro_telefone_invalido">Informe DDD e número (10 ou 11 dígitos).</string>
+
+    <!-- Tela Início -->
+    <string name="home_chip">Seu espaço de cuidado</string>
+    <string name="home_mensagem">Cuidar da mente é um processo. Vamos dar mais um passo com tranquilidade hoje?</string>
+    <string name="home_proxima_sessao">Próxima sessão</string>
+    <string name="home_ver_agenda">Ver agenda</string>
+    <string name="home_entrar_consulta">Entrar na consulta</string>
+    <string name="home_acesso_rapido">Acesso rápido</string>
+    <string name="home_agendar_titulo">Agendar sessão</string>
+    <string name="home_agendar_desc">Escolha data e horário</string>
+    <string name="home_sessoes_titulo">Minhas sessões</string>
+    <string name="home_sessoes_desc">Histórico e próximas consultas</string>
+    <string name="home_jornada_titulo">Minha jornada</string>
+    <string name="home_jornada_desc">Acompanhe sua evolução</string>
+    <string name="home_sigilo_titulo">Seu sigilo é prioridade</string>
+    <string name="home_sigilo_texto">Suas consultas e informações seguem as normas do CFP e da LGPD.</string>
+
+    <!-- Tela Agenda -->
+    <string name="agenda_subtitulo">Selecione o melhor momento para você.</string>
+    <string name="agenda_semana_anterior">Semana anterior</string>
+    <string name="agenda_proxima_semana">Próxima semana</string>
+    <string name="agenda_horarios">Horários disponíveis</string>
+    <string name="agenda_manha">Manhã</string>
+    <string name="agenda_tarde">Tarde</string>
+    <string name="agenda_resumo">Resumo do agendamento</string>
+    <string name="agenda_data">Data</string>
+    <string name="agenda_horario">Horário</string>
+    <string name="agenda_modalidade">Modalidade</string>
+    <string name="agenda_horario_formato">%1$s · 50 minutos</string>
+    <string name="agenda_selecione_horario">Selecione um horário</string>
+    <string name="agenda_confirmar">Confirmar agendamento</string>
+    <string name="agenda_aviso_cancelamento">Cancelamento sem custo até 24 horas antes da sessão.</string>
+    <string name="agenda_confirmado_exemplo">Agendamento de exemplo: a confirmação real chega com o backend.</string>
+
+    <!-- Tela Sessões -->
+    <string name="sessoes_subtitulo">Acompanhe suas próximas consultas e o histórico.</string>
+    <string name="sessoes_filtro_todas">Todas</string>
+    <string name="sessoes_filtro_agendadas">Agendadas</string>
+    <string name="sessoes_filtro_realizadas">Realizadas</string>
+    <string name="sessoes_filtro_canceladas">Canceladas</string>
+    <string name="sessoes_ordem_recentes">Mais recentes</string>
+    <string name="sessoes_ordem_antigas">Mais antigas</string>
+    <string name="sessoes_vazio_titulo">Nenhuma sessão por aqui</string>
+    <string name="sessoes_vazio_texto">Quando houver sessões com este filtro, elas aparecem nesta lista.</string>
+    <string name="sessoes_horario_formato">%1$s – %2$s</string>
+
+    <!-- Tela Jornada -->
+    <string name="jornada_eyebrow">Acompanhamento terapêutico</string>
+    <string name="jornada_descricao">Um resumo do seu processo, com os registros que sua psicóloga compartilhou com você.</string>
+    <string name="jornada_sessoes">sessões</string>
+    <string name="jornada_inicio">Início do processo</string>
+    <string name="jornada_frequencia">Frequência atual</string>
+    <string name="jornada_proxima">Próxima sessão</string>
+    <string name="jornada_marcos">Marcos recentes</string>
+    <string name="jornada_vazio">Sua psicóloga ainda não compartilhou registros da sua jornada.</string>
+    <string name="jornada_sem_dado">—</string>
+    <string name="frequencia_semanal">Semanal</string>
+    <string name="frequencia_quinzenal">Quinzenal</string>
+    <string name="frequencia_mensal">Mensal</string>
+
+    <!-- Status da sessão -->
+    <string name="status_agendada">Agendada</string>
+    <string name="status_realizada">Realizada</string>
+    <string name="status_cancelada">Cancelada</string>
+    <string name="status_cancelamento_tardio">Cancelamento tardio</string>
+    <string name="status_falta">Falta</string>
+
+    <!-- Textos gerais -->
+    <string name="status_confirmada">Confirmada</string>
+    <string name="consulta_online">Consulta online</string>
+    <string name="crp_verificado">CRP verificado</string>
+    <string name="cd_foto_psicologa">Foto da psicóloga</string>
+    <string name="cd_logo">Logotipo do MYND</string>
+
+    <!-- Dados de exemplo (serão substituídos pelos dados da API) -->
+    <string name="exemplo_saudacao">Bom dia, Marina.</string>
+    <string name="exemplo_mes">DEZ</string>
+    <string name="exemplo_dia">04</string>
+    <string name="exemplo_dia_semana">Sexta</string>
+    <string name="exemplo_psicologa_nome">Dra. Ana Beatriz</string>
+    <string name="exemplo_psicologa_crp">Psicologia clínica · CRP 09/123456</string>
+    <string name="exemplo_psicologa_abordagem">Terapia cognitivo-comportamental</string>
+    <string name="exemplo_horario">15:30 – 16:20</string>
 </resources>
