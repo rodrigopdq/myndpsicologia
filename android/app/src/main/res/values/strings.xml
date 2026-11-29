@@ -29,9 +29,27 @@
     <string name="home_sigilo_titulo">Seu sigilo é prioridade</string>
     <string name="home_sigilo_texto">Suas consultas e informações seguem as normas do CFP e da LGPD.</string>
 
+    <!-- Tela Agenda -->
+    <string name="agenda_subtitulo">Selecione o melhor momento para você.</string>
+    <string name="agenda_semana_anterior">Semana anterior</string>
+    <string name="agenda_proxima_semana">Próxima semana</string>
+    <string name="agenda_horarios">Horários disponíveis</string>
+    <string name="agenda_manha">Manhã</string>
+    <string name="agenda_tarde">Tarde</string>
+    <string name="agenda_resumo">Resumo do agendamento</string>
+    <string name="agenda_data">Data</string>
+    <string name="agenda_horario">Horário</string>
+    <string name="agenda_modalidade">Modalidade</string>
+    <string name="agenda_horario_formato">%1$s · 50 minutos</string>
+    <string name="agenda_selecione_horario">Selecione um horário</string>
+    <string name="agenda_confirmar">Confirmar agendamento</string>
+    <string name="agenda_aviso_cancelamento">Cancelamento sem custo até 24 horas antes da sessão.</string>
+    <string name="agenda_confirmado_exemplo">Agendamento de exemplo: a confirmação real chega com o backend.</string>
+
     <!-- Textos gerais -->
     <string name="status_confirmada">Confirmada</string>
     <string name="consulta_online">Consulta online</string>
+    <string name="crp_verificado">CRP verificado</string>
     <string name="cd_foto_psicologa">Foto da psicóloga</string>
 
     <!-- Dados de exemplo (serão substituídos pelos dados da API) -->
@@ -41,5 +59,6 @@
     <string name="exemplo_dia_semana">Sexta</string>
     <string name="exemplo_psicologa_nome">Dra. Ana Beatriz</string>
     <string name="exemplo_psicologa_crp">Psicologia clínica · CRP 09/123456</string>
+    <string name="exemplo_psicologa_abordagem">Terapia cognitivo-comportamental</string>
     <string name="exemplo_horario">15:30 – 16:20</string>
 </resources>
