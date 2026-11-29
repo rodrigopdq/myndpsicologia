@@ -1,6 +1,6 @@
 # MYND — Contrato da API
 
-Versão 1.0 · 29/11/2026 · Autor: Rodrigo Pinheiro de Queiroz
+Versão 1.1 · 29/11/2026 · Autor: Rodrigo Pinheiro de Queiroz
 
 Este documento define como o app Android e a API Spring Boot se comunicam. O app é construído chamando exatamente estes endpoints, e a API deve implementá-los com os mesmos nomes de rota, campos, códigos de status e códigos de erro. Qualquer mudança no contrato deve ser combinada entre os dois integrantes e registrada aqui antes de ir para o código.
 
@@ -15,7 +15,7 @@ Fonte das regras: documento de decisões do projeto (regras RN01 a RN04, modelo 
 | Ambiente | URL base |
 | --- | --- |
 | Local (desenvolvimento) | `http://10.0.2.2:8080` (emulador Android acessando o PC) |
-| Produção (Render) | `https://<nome-do-servico>.onrender.com` (a definir no deploy) |
+| Produção (Render) | `https://myndpsicologia.onrender.com` |
 
 O app lê a URL base de `local.properties` (`API_BASE_URL`), nunca do código-fonte.
 
@@ -41,7 +41,8 @@ Fuso de referência do negócio: **America/Sao_Paulo**. Toda sessão dura **50 m
 - Login devolve um **token JWT**. O app envia o token em toda requisição protegida:
   `Authorization: Bearer <token>`
 - Endpoints marcados como **Público** não exigem token.
-- Token ausente, inválido ou expirado → `401 Unauthorized` (o app volta para a tela de login).
+- Token ausente, inválido ou expirado → `401 Unauthorized` com código `NAO_AUTENTICADO` (o app volta para a tela de login).
+- Todo `401` da API usa o código `NAO_AUTENTICADO`, inclusive login com e-mail ou senha incorretos. O app decide a mensagem pelo contexto: na tela de login, mostra "E-mail ou senha inválidos."; nas demais, volta para o login.
 - Token válido, mas perfil sem permissão ou recurso de outra pessoa → `403 Forbidden`.
 
 ### 1.5 Perfis
@@ -50,6 +51,8 @@ Fuso de referência do negócio: **America/Sao_Paulo**. Toda sessão dura **50 m
 | --- | --- |
 | `PACIENTE` | Cadastro pelo app (`POST /auth/cadastro`) |
 | `PSICOLOGA` | Carga inicial no banco (seed). Não há cadastro de psicóloga pelo app. |
+
+No banco, pacientes e psicólogas ficam numa **tabela única `usuarios`**, diferenciados pela coluna `perfil`. Os campos exclusivos da psicóloga (CRP, especialidade, abordagem, bio) ficam nulos para pacientes.
 
 **Autorização por recurso (obrigatória no backend):** o paciente só acessa as próprias sessões; a psicóloga só acessa as sessões e o prontuário dos próprios pacientes.
 
@@ -77,7 +80,7 @@ Todo erro (status 4xx e 5xx) usa o mesmo formato:
 | `201 Created` | Recurso criado, com o recurso no corpo |
 | `204 No Content` | Sucesso sem corpo (exclusão; consulta sem resultado) |
 | `400 Bad Request` | Validação de entrada falhou (código `VALIDACAO`) |
-| `401 Unauthorized` | Sem token, token inválido/expirado, ou login incorreto |
+| `401 Unauthorized` | Sem token, token inválido/expirado, ou login incorreto (código `NAO_AUTENTICADO`) |
 | `403 Forbidden` | Perfil sem permissão ou recurso de outra pessoa |
 | `404 Not Found` | Recurso não existe |
 | `409 Conflict` | Conflito com dado existente (e-mail/CPF repetido, horário sobreposto) |
@@ -257,7 +260,7 @@ O app usa `usuario.perfil` para decidir qual menu inferior mostrar (paciente ou 
 | Status | `codigo` | Quando |
 | --- | --- | --- |
 | 400 | `VALIDACAO` | E-mail ou senha vazios |
-| 401 | `CREDENCIAIS_INVALIDAS` | E-mail ou senha incorretos (mesma mensagem nos dois casos) |
+| 401 | `NAO_AUTENTICADO` | E-mail ou senha incorretos (mesma mensagem nos dois casos) |
 
 ---
 
@@ -725,3 +728,4 @@ Todos os dados são fictícios. Nenhum dado real de paciente deve ser usado no p
 | Versão | Data | Autor | Alteração |
 | --- | --- | --- | --- |
 | 1.0 | 29/11/2026 | Rodrigo | Versão inicial |
+| 1.1 | 29/11/2026 | Rodrigo e Filipe | URL de produção; todo 401 usa `NAO_AUTENTICADO`; tabela única `usuarios` para os dois perfis |
