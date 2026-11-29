@@ -1,6 +1,7 @@
 package br.edu.pucgoias.mynd.api.service;
 
 import java.time.Clock;
+import java.time.Duration;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.util.Comparator;
@@ -11,6 +12,7 @@ import java.util.stream.Stream;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import br.edu.pucgoias.mynd.api.dto.CancelamentoResponse;
 import br.edu.pucgoias.mynd.api.dto.SessaoResponse;
 import br.edu.pucgoias.mynd.api.entity.Perfil;
 import br.edu.pucgoias.mynd.api.entity.Sessao;
@@ -83,6 +85,31 @@ public class SessaoService {
     @Transactional(readOnly = true)
     public SessaoResponse buscar(Usuario usuario, Long id) {
         return SessaoResponse.de(buscarDoParticipante(usuario, id), relogio.instant());
+    }
+
+    /** RN02: cancelar com 24 horas ou mais de antecedência não gera penalidade. */
+    static final Duration PRAZO_CANCELAMENTO = Duration.ofHours(24);
+
+    /**
+     * POST /sessoes/{id}/cancelar (contrato 3.17) — RN02:
+     * 24h ou mais antes do início → CANCELADA; menos de 24h → CANCELAMENTO_TARDIO.
+     * Quem decide o status final é a API, com o relógio do servidor.
+     */
+    @Transactional
+    public CancelamentoResponse cancelar(Usuario paciente, Long id) {
+        Sessao sessao = buscarDoParticipante(paciente, id);
+        if (!sessao.getPaciente().getId().equals(paciente.getId())) {
+            throw ApiException.acessoNegado();
+        }
+        if (sessao.getStatus() != StatusSessao.AGENDADA) {
+            throw ApiException.regraDeNegocio("SESSAO_NAO_AGENDADA",
+                    "Só é possível cancelar sessões agendadas.");
+        }
+        Instant agora = relogio.instant();
+        boolean tardio = Duration.between(agora, sessao.getInicio()).compareTo(PRAZO_CANCELAMENTO) < 0;
+        sessao.setStatus(tardio ? StatusSessao.CANCELAMENTO_TARDIO : StatusSessao.CANCELADA);
+        // Sem save(): a entidade está "gerenciada" pela transação e a alteração é gravada no commit.
+        return new CancelamentoResponse(SessaoResponse.de(sessao, agora), tardio);
     }
 
     /** Reaproveitado pelas próximas etapas (cancelar, status, evolução). */

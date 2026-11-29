@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
+import br.edu.pucgoias.mynd.api.dto.CancelamentoResponse;
 import br.edu.pucgoias.mynd.api.dto.SessaoRequest;
 import br.edu.pucgoias.mynd.api.dto.SessaoResponse;
 import br.edu.pucgoias.mynd.api.entity.StatusSessao;
@@ -64,5 +65,11 @@ public class SessaoController {
     @GetMapping("/{id}")
     public SessaoResponse buscar(@AuthenticationPrincipal Usuario usuario, @PathVariable Long id) {
         return sessaoService.buscar(usuario, id);
+    }
+
+    /** Só PACIENTE cancela (regra no SegurancaConfig). Sem corpo na requisição. */
+    @PostMapping("/{id}/cancelar")
+    public CancelamentoResponse cancelar(@AuthenticationPrincipal Usuario paciente, @PathVariable Long id) {
+        return sessaoService.cancelar(paciente, id);
     }
 }
