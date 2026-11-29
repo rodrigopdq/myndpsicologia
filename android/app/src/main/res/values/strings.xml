@@ -46,6 +46,9 @@
 
     <!-- Tela Início -->
     <string name="home_chip">Seu espaço de cuidado</string>
+    <string name="home_saudacao_dia">Bom dia, %1$s.</string>
+    <string name="home_saudacao_tarde">Boa tarde, %1$s.</string>
+    <string name="home_saudacao_noite">Boa noite, %1$s.</string>
     <string name="home_mensagem">Cuidar da mente é um processo. Vamos dar mais um passo com tranquilidade hoje?</string>
     <string name="home_proxima_sessao">Próxima sessão</string>
     <string name="home_ver_agenda">Ver agenda</string>
