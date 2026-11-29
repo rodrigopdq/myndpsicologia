@@ -36,6 +36,10 @@ public class SegurancaConfig {
                         .requestMatchers("/disponibilidades/**").hasRole("PSICOLOGA")
                         .requestMatchers(HttpMethod.GET, "/psicologas/**").hasRole("PACIENTE")
                         .requestMatchers(HttpMethod.POST, "/sessoes", "/sessoes/*/cancelar").hasRole("PACIENTE")
+                        .requestMatchers(HttpMethod.GET, "/jornada").hasRole("PACIENTE")
+                        .requestMatchers(HttpMethod.PATCH, "/sessoes/*/status").hasRole("PSICOLOGA")
+                        .requestMatchers(HttpMethod.POST, "/sessoes/*/evolucao").hasRole("PSICOLOGA")
+                        .requestMatchers("/pacientes/**", "/evolucoes/**").hasRole("PSICOLOGA")
                         .anyRequest().authenticated())
                 .exceptionHandling(e -> e
                         .authenticationEntryPoint(respostas)
