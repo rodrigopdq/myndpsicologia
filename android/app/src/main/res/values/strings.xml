@@ -12,4 +12,34 @@
     <string name="titulo_agenda">Minha agenda</string>
     <string name="titulo_sessoes">Minhas sessões</string>
     <string name="titulo_jornada">Minha jornada</string>
+
+    <!-- Tela Início -->
+    <string name="home_chip">Seu espaço de cuidado</string>
+    <string name="home_mensagem">Cuidar da mente é um processo. Vamos dar mais um passo com tranquilidade hoje?</string>
+    <string name="home_proxima_sessao">Próxima sessão</string>
+    <string name="home_ver_agenda">Ver agenda</string>
+    <string name="home_entrar_consulta">Entrar na consulta</string>
+    <string name="home_acesso_rapido">Acesso rápido</string>
+    <string name="home_agendar_titulo">Agendar sessão</string>
+    <string name="home_agendar_desc">Escolha data e horário</string>
+    <string name="home_sessoes_titulo">Minhas sessões</string>
+    <string name="home_sessoes_desc">Histórico e próximas consultas</string>
+    <string name="home_jornada_titulo">Minha jornada</string>
+    <string name="home_jornada_desc">Acompanhe sua evolução</string>
+    <string name="home_sigilo_titulo">Seu sigilo é prioridade</string>
+    <string name="home_sigilo_texto">Suas consultas e informações seguem as normas do CFP e da LGPD.</string>
+
+    <!-- Textos gerais -->
+    <string name="status_confirmada">Confirmada</string>
+    <string name="consulta_online">Consulta online</string>
+    <string name="cd_foto_psicologa">Foto da psicóloga</string>
+
+    <!-- Dados de exemplo (serão substituídos pelos dados da API) -->
+    <string name="exemplo_saudacao">Bom dia, Marina.</string>
+    <string name="exemplo_mes">DEZ</string>
+    <string name="exemplo_dia">04</string>
+    <string name="exemplo_dia_semana">Sexta</string>
+    <string name="exemplo_psicologa_nome">Dra. Ana Beatriz</string>
+    <string name="exemplo_psicologa_crp">Psicologia clínica · CRP 09/123456</string>
+    <string name="exemplo_horario">15:30 – 16:20</string>
 </resources>
