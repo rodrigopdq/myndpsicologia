@@ -13,6 +13,29 @@
     <string name="titulo_sessoes">Minhas sessões</string>
     <string name="titulo_jornada">Minha jornada</string>
 
+    <!-- Login e Cadastro -->
+    <string name="auth_slogan">Seu espaço de cuidado com a mente.</string>
+    <string name="auth_email">E-mail</string>
+    <string name="auth_senha">Senha</string>
+    <string name="auth_entrar">Entrar</string>
+    <string name="auth_sem_conta">Ainda não tem conta?</string>
+    <string name="auth_criar_conta">Criar conta</string>
+    <string name="auth_cadastro_titulo">Crie sua conta</string>
+    <string name="auth_cadastro_subtitulo">Leva menos de um minuto. Seus dados são protegidos e sigilosos.</string>
+    <string name="auth_nome">Nome completo</string>
+    <string name="auth_cpf">CPF</string>
+    <string name="auth_telefone">Celular com DDD</string>
+    <string name="auth_ja_tem_conta">Já tem conta? Entrar</string>
+    <string name="auth_voltar">Voltar</string>
+
+    <!-- Mensagens de validação -->
+    <string name="erro_campo_obrigatorio">Campo obrigatório.</string>
+    <string name="erro_email_invalido">E-mail inválido.</string>
+    <string name="erro_senha_curta">Mínimo de 8 caracteres.</string>
+    <string name="erro_nome_curto">Informe o nome completo.</string>
+    <string name="erro_cpf_invalido">CPF inválido.</string>
+    <string name="erro_telefone_invalido">Informe DDD e número (10 ou 11 dígitos).</string>
+
     <!-- Tela Início -->
     <string name="home_chip">Seu espaço de cuidado</string>
     <string name="home_mensagem">Cuidar da mente é um processo. Vamos dar mais um passo com tranquilidade hoje?</string>
@@ -51,6 +74,7 @@
     <string name="consulta_online">Consulta online</string>
     <string name="crp_verificado">CRP verificado</string>
     <string name="cd_foto_psicologa">Foto da psicóloga</string>
+    <string name="cd_logo">Logotipo do MYND</string>
 
     <!-- Dados de exemplo (serão substituídos pelos dados da API) -->
     <string name="exemplo_saudacao">Bom dia, Marina.</string>
