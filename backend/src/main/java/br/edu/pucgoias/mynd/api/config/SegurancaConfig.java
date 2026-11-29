@@ -35,7 +35,7 @@ public class SegurancaConfig {
                         // Regras por perfil (contrato, coluna "Perfil" da seção 3).
                         .requestMatchers("/disponibilidades/**").hasRole("PSICOLOGA")
                         .requestMatchers(HttpMethod.GET, "/psicologas/**").hasRole("PACIENTE")
-                        .requestMatchers(HttpMethod.POST, "/sessoes").hasRole("PACIENTE")
+                        .requestMatchers(HttpMethod.POST, "/sessoes", "/sessoes/*/cancelar").hasRole("PACIENTE")
                         .anyRequest().authenticated())
                 .exceptionHandling(e -> e
                         .authenticationEntryPoint(respostas)
