@@ -11,8 +11,10 @@ import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.validation.FieldError;
 import org.springframework.web.HttpRequestMethodNotSupportedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 import br.edu.pucgoias.mynd.api.dto.ErroResposta;
@@ -28,7 +30,7 @@ public class TratadorDeErros {
     /** Erros de regra de negócio lançados pelos services (409, 401, 422...). */
     @ExceptionHandler(ApiException.class)
     public ResponseEntity<ErroResposta> erroDaApi(ApiException e) {
-        return ResponseEntity.status(e.getStatus()).body(new ErroResposta(e.getCodigo(), e.getMessage()));
+        return ResponseEntity.status(e.getStatus()).body(new ErroResposta(e.getCodigo(), e.getMessage(), e.getCampos()));
     }
 
     /** Falha nas anotações de validação (@NotBlank, @Email...): 400 com os campos. */
@@ -47,6 +49,20 @@ public class TratadorDeErros {
     public ResponseEntity<ErroResposta> corpoInvalido(HttpMessageNotReadableException e) {
         return ResponseEntity.badRequest()
                 .body(new ErroResposta("VALIDACAO", "O corpo da requisição é inválido."));
+    }
+
+    /** Parâmetro obrigatório da URL ausente (ex.: ?inicio=). */
+    @ExceptionHandler(MissingServletRequestParameterException.class)
+    public ResponseEntity<ErroResposta> parametroAusente(MissingServletRequestParameterException e) {
+        return ResponseEntity.badRequest().body(new ErroResposta("VALIDACAO", "Verifique os campos informados.",
+                Map.of(e.getParameterName(), "Parâmetro obrigatório.")));
+    }
+
+    /** Parâmetro com formato errado (ex.: data inválida ou status inexistente). */
+    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+    public ResponseEntity<ErroResposta> parametroInvalido(MethodArgumentTypeMismatchException e) {
+        return ResponseEntity.badRequest().body(new ErroResposta("VALIDACAO", "Verifique os campos informados.",
+                Map.of(e.getName(), "Valor inválido.")));
     }
 
     @ExceptionHandler(NoResourceFoundException.class)
