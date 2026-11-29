@@ -53,9 +53,18 @@ Serviço *Web Service* com runtime **Docker**, *Root Directory* `backend`, e as 
 
 `AgendaService` aplica a RN01 tanto na lista de horários livres quanto no agendamento: dentro da disponibilidade, sem conflito com outra sessão (da psicóloga ou do próprio paciente), com 2 horas de antecedência e fora de feriado nacional. Os feriados vêm da BrasilAPI (`FeriadoService`), com timeout de 3 segundos e cache por ano. Se a BrasilAPI falhar, a API registra um aviso no log e continua sem bloquear feriados (tratamento de falha, R10). O agendamento trava a linha da psicóloga no banco (`SELECT ... FOR UPDATE`) para que dois pacientes não reservem o mesmo horário ao mesmo tempo.
 
+## RN02 e RN04
+
+- **RN02** (`SessaoService.cancelar`): com 24 horas ou mais de antecedência a sessão vira `CANCELADA`; com menos, `CANCELAMENTO_TARDIO`. Quem decide é o relógio do servidor.
+- **RN04** (`ProntuarioService` e `JornadaService`): só a psicóloga da sessão registra a evolução, e só depois de marcar a sessão como `REALIZADA` (`PATCH /sessoes/{id}/status`). Uma evolução por sessão. Exclusão só nas primeiras 24 horas (`podeExcluir`). O paciente vê na jornada apenas as evoluções compartilhadas.
+
+## Testes automatizados
+
+`mvn test` roda 21 testes de unidade (JUnit 5 + Mockito, sem banco): token JWT, RN01, RN02 e cálculo de frequência da jornada. As regras de horário usam um `Clock` fixo, então os testes não dependem do dia em que rodam.
+
 ## Usuários de teste (seed)
 
-Criados automaticamente quando a API sobe (só se ainda não existirem). Dados fictícios. A Dra. Ana atende de segunda a sexta, 08:00–12:00 e 14:00–18:00; o Dr. Lucas às terças, quintas e sábados, 09:00–13:00.
+Criados automaticamente quando a API sobe (só se ainda não existirem). Dados fictícios. A Dra. Ana atende de segunda a sexta, 08:00–12:00 e 14:00–18:00; o Dr. Lucas às terças, quintas e sábados, 09:00–13:00. A Marina já tem 4 sessões realizadas com a Dra. Ana (terças anteriores à primeira subida), com 3 evoluções compartilhadas e 1 privada, para a demonstração do prontuário e da jornada.
 
 | Perfil | E-mail | Senha |
 | --- | --- | --- |
@@ -76,6 +85,12 @@ Criados automaticamente quando a API sobe (só se ainda não existirem). Dados f
 | `GET /psicologas/{id}/horarios-livres` | Paciente | Pronto (RN01 + BrasilAPI) |
 | `POST /sessoes` | Paciente | Pronto (RN01) |
 | `GET /sessoes`, `GET /sessoes/proxima`, `GET /sessoes/{id}` | Ambos | Pronto |
+| `POST /sessoes/{id}/cancelar` | Paciente | Pronto (RN02) |
+| `PATCH /sessoes/{id}/status` | Psicóloga | Pronto |
+| `GET /pacientes`, `GET /pacientes/{id}/evolucoes` | Psicóloga | Pronto |
+| `POST /sessoes/{id}/evolucao`, `PUT/DELETE /evolucoes/{id}` | Psicóloga | Pronto (RN04) |
+| `GET /jornada` | Paciente | Pronto (RN04) |
+| `PUT /usuarios/me`, `POST /sessoes/{id}/remarcar`, `GET /painel`, `POST /sessoes/{id}/sala` | — | Prioridade 2 |
 
 Exemplo:
 
