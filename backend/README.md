@@ -34,6 +34,7 @@ Nenhuma credencial fica no código. Veja `application-example.properties`.
 | `DB_PASSWORD` | senha do Neon | Sim |
 | `JWT_SECRET` | texto aleatório com 32+ caracteres | Sim |
 | `JWT_VALIDADE_HORAS` | `24` | Não (padrão 24) |
+| `BRASILAPI_URL` | `https://brasilapi.com.br` | Não (padrão já é esse) |
 | `PORT` | `8080` | Não (o Render define sozinho) |
 
 ## Como rodar localmente
@@ -48,9 +49,13 @@ Pelo terminal: `mvn spring-boot:run` (com as variáveis exportadas). Testes: `mv
 
 Serviço *Web Service* com runtime **Docker**, *Root Directory* `backend`, e as variáveis de ambiente acima. O plano grátis dorme após 15 min sem uso: chame `/health` antes da demonstração.
 
+## RN01 e BrasilAPI
+
+`AgendaService` aplica a RN01 tanto na lista de horários livres quanto no agendamento: dentro da disponibilidade, sem conflito com outra sessão (da psicóloga ou do próprio paciente), com 2 horas de antecedência e fora de feriado nacional. Os feriados vêm da BrasilAPI (`FeriadoService`), com timeout de 3 segundos e cache por ano. Se a BrasilAPI falhar, a API registra um aviso no log e continua sem bloquear feriados (tratamento de falha, R10). O agendamento trava a linha da psicóloga no banco (`SELECT ... FOR UPDATE`) para que dois pacientes não reservem o mesmo horário ao mesmo tempo.
+
 ## Usuários de teste (seed)
 
-Criados automaticamente quando a API sobe (só se ainda não existirem). Dados fictícios.
+Criados automaticamente quando a API sobe (só se ainda não existirem). Dados fictícios. A Dra. Ana atende de segunda a sexta, 08:00–12:00 e 14:00–18:00; o Dr. Lucas às terças, quintas e sábados, 09:00–13:00.
 
 | Perfil | E-mail | Senha |
 | --- | --- | --- |
@@ -66,6 +71,11 @@ Criados automaticamente quando a API sobe (só se ainda não existirem). Dados f
 | `POST /auth/cadastro` | Público | Pronto |
 | `POST /auth/login` | Público | Pronto |
 | `GET /usuarios/me` | Logado | Pronto |
+| `GET/POST/PUT/DELETE /disponibilidades` | Psicóloga | Pronto |
+| `GET /psicologas` | Paciente | Pronto |
+| `GET /psicologas/{id}/horarios-livres` | Paciente | Pronto (RN01 + BrasilAPI) |
+| `POST /sessoes` | Paciente | Pronto (RN01) |
+| `GET /sessoes`, `GET /sessoes/proxima`, `GET /sessoes/{id}` | Ambos | Pronto |
 
 Exemplo:
 
