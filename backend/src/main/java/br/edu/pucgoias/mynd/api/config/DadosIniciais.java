@@ -1,5 +1,7 @@
 package br.edu.pucgoias.mynd.api.config;
 
+import java.time.LocalTime;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.CommandLineRunner;
@@ -7,8 +9,11 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
+import br.edu.pucgoias.mynd.api.entity.DiaSemana;
+import br.edu.pucgoias.mynd.api.entity.Disponibilidade;
 import br.edu.pucgoias.mynd.api.entity.Perfil;
 import br.edu.pucgoias.mynd.api.entity.Usuario;
+import br.edu.pucgoias.mynd.api.repository.DisponibilidadeRepository;
 import br.edu.pucgoias.mynd.api.repository.UsuarioRepository;
 
 /**
@@ -23,10 +28,13 @@ public class DadosIniciais implements CommandLineRunner {
     private static final String SENHA_TESTE = "mynd12345";
 
     private final UsuarioRepository usuarioRepository;
+    private final DisponibilidadeRepository disponibilidadeRepository;
     private final PasswordEncoder passwordEncoder;
 
-    public DadosIniciais(UsuarioRepository usuarioRepository, PasswordEncoder passwordEncoder) {
+    public DadosIniciais(UsuarioRepository usuarioRepository, DisponibilidadeRepository disponibilidadeRepository,
+                         PasswordEncoder passwordEncoder) {
         this.usuarioRepository = usuarioRepository;
+        this.disponibilidadeRepository = disponibilidadeRepository;
         this.passwordEncoder = passwordEncoder;
     }
 
@@ -38,6 +46,27 @@ public class DadosIniciais implements CommandLineRunner {
         criarPsicologa("Dr. Lucas Almeida", "lucas@mynd.com", "09/654321", "Psicologia clínica",
                 "Psicanálise", "Atendimento de adolescentes e adultos.");
         criarPaciente("Marina Costa", "marina@mynd.com", "52998224725", "62999998888");
+
+        // Faixas de atendimento, para o app já ter horários livres na demonstração.
+        criarDisponibilidades("ana@mynd.com", new DiaSemana[] {DiaSemana.SEGUNDA, DiaSemana.TERCA,
+                DiaSemana.QUARTA, DiaSemana.QUINTA, DiaSemana.SEXTA}, "08:00", "12:00", "14:00", "18:00");
+        criarDisponibilidades("lucas@mynd.com", new DiaSemana[] {DiaSemana.TERCA, DiaSemana.QUINTA,
+                DiaSemana.SABADO}, "09:00", "13:00");
+    }
+
+    /** Só cria se a psicóloga ainda não tiver nenhuma faixa (não sobrescreve o que ela cadastrou). */
+    private void criarDisponibilidades(String email, DiaSemana[] dias, String... horas) {
+        Usuario psicologa = usuarioRepository.findByEmail(email).orElseThrow();
+        if (disponibilidadeRepository.existsByPsicologaId(psicologa.getId())) {
+            return;
+        }
+        for (DiaSemana dia : dias) {
+            for (int i = 0; i < horas.length; i += 2) {
+                disponibilidadeRepository.save(new Disponibilidade(psicologa, dia,
+                        LocalTime.parse(horas[i]), LocalTime.parse(horas[i + 1])));
+            }
+        }
+        log.info("Seed: disponibilidades de {} criadas", email);
     }
 
     private void criarPsicologa(String nome, String email, String crp, String especialidade,
