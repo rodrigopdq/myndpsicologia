@@ -32,6 +32,10 @@ public class SegurancaConfig {
                         .requestMatchers(HttpMethod.GET, "/health").permitAll()
                         .requestMatchers(HttpMethod.POST, "/auth/cadastro", "/auth/login").permitAll()
                         .requestMatchers("/error").permitAll()
+                        // Regras por perfil (contrato, coluna "Perfil" da seção 3).
+                        .requestMatchers("/disponibilidades/**").hasRole("PSICOLOGA")
+                        .requestMatchers(HttpMethod.GET, "/psicologas/**").hasRole("PACIENTE")
+                        .requestMatchers(HttpMethod.POST, "/sessoes").hasRole("PACIENTE")
                         .anyRequest().authenticated())
                 .exceptionHandling(e -> e
                         .authenticationEntryPoint(respostas)
