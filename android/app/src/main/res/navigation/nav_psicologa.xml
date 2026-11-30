@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_psicologa"
+    app:startDestination="@id/inicioPsicologaFragment">
+
+    <fragment
+        android:id="@+id/inicioPsicologaFragment"
+        android:name="br.edu.pucgoias.mynd.ui.psicologa.inicio.InicioPsicologaFragment"
+        android:label="@string/menu_inicio" />
+
+    <fragment
+        android:id="@+id/sessoesPsicologaFragment"
+        android:name="br.edu.pucgoias.mynd.ui.psicologa.sessoes.SessoesPsicologaFragment"
+        android:label="@string/menu_sessoes" />
+
+    <fragment
+        android:id="@+id/pacientesFragment"
+        android:name="br.edu.pucgoias.mynd.ui.psicologa.pacientes.PacientesFragment"
+        android:label="@string/psi_menu_pacientes" />
+
+    <fragment
+        android:id="@+id/prontuarioFragment"
+        android:name="br.edu.pucgoias.mynd.ui.psicologa.pacientes.ProntuarioFragment"
+        android:label="@string/psi_prontuario_titulo" />
+
+    <fragment
+        android:id="@+id/disponibilidadeFragment"
+        android:name="br.edu.pucgoias.mynd.ui.psicologa.disponibilidade.DisponibilidadeFragment"
+        android:label="@string/psi_menu_disponibilidade" />
+
+</navigation>
