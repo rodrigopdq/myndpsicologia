@@ -8,8 +8,12 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.snackbar.Snackbar;
 
+import java.time.LocalDateTime;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -26,8 +30,14 @@ public class SessoesFragment extends Fragment {
 
     private enum Filtro { TODAS, AGENDADAS, REALIZADAS, CANCELADAS }
 
+    /** RN02: com menos de 24 h de antecedência o cancelamento é tardio. */
+    private static final int HORAS_CANCELAMENTO_SEM_CUSTO = 24;
+    private static final ZoneId FUSO_DO_NEGOCIO = ZoneId.of("America/Sao_Paulo");
+    private static final DateTimeFormatter FORMATO_DIA_MES = DateTimeFormatter.ofPattern("dd/MM");
+    private static final DateTimeFormatter FORMATO_HORA = DateTimeFormatter.ofPattern("HH:mm");
+
     private FragmentSessoesBinding binding;
-    private final SessoesAdapter adapter = new SessoesAdapter();
+    private final SessoesAdapter adapter = new SessoesAdapter(this::confirmarCancelamento);
     private PacienteRepository repositorio;
 
     private List<Sessao> todasAsSessoes = new ArrayList<>();
@@ -88,6 +98,54 @@ public class SessoesFragment extends Fragment {
             binding.listaSessoes.setVisibility(View.GONE);
             binding.estadoVazio.setVisibility(View.GONE);
         }
+    }
+
+    // ===== Cancelamento (RN02) =====
+
+    /** Avisa antes, como pede o contrato: se faltar menos de 24 h, será tardio. */
+    private void confirmarCancelamento(Sessao sessao) {
+        LocalDateTime agora = LocalDateTime.now(FUSO_DO_NEGOCIO);
+        boolean tardio = agora.plusHours(HORAS_CANCELAMENTO_SEM_CUSTO).isAfter(sessao.getInicio());
+
+        String data = FORMATO_DIA_MES.format(sessao.getInicio());
+        String hora = FORMATO_HORA.format(sessao.getInicio());
+        String mensagem = getString(tardio
+                        ? R.string.sessoes_cancelar_mensagem_tardio
+                        : R.string.sessoes_cancelar_mensagem,
+                sessao.getNomePsicologa(), data, hora);
+
+        new MaterialAlertDialogBuilder(requireContext())
+                .setTitle(R.string.sessoes_cancelar_titulo)
+                .setMessage(mensagem)
+                .setNegativeButton(R.string.sessoes_cancelar_voltar, null)
+                .setPositiveButton(R.string.sessoes_cancelar_confirmar, (dialogo, botao) -> cancelar(sessao))
+                .show();
+    }
+
+    private void cancelar(Sessao sessao) {
+        mostrarCarregando(true);
+        repositorio.cancelar(sessao.getId(), new Retorno<>() {
+            @Override
+            public void sucesso(Boolean tardio) {
+                if (binding == null) {
+                    return;
+                }
+                // Quem decide se foi tardio é a API; a mensagem segue o que ela respondeu.
+                Snackbar.make(binding.getRoot(), tardio
+                        ? R.string.sessoes_cancelada_tardio
+                        : R.string.sessoes_cancelada, Snackbar.LENGTH_LONG).show();
+                carregarSessoes();
+            }
+
+            @Override
+            public void erro(String mensagem) {
+                if (binding == null) {
+                    return;
+                }
+                Snackbar.make(binding.getRoot(), mensagem, Snackbar.LENGTH_LONG).show();
+                carregarSessoes();
+            }
+        });
     }
 
     // ===== Configuração =====

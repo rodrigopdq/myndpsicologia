@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.util.List;
 
 import br.edu.pucgoias.mynd.data.remoto.dto.CadastroRequest;
+import br.edu.pucgoias.mynd.data.remoto.dto.CancelamentoResponse;
 import br.edu.pucgoias.mynd.data.remoto.dto.DiaHorariosResponse;
 import br.edu.pucgoias.mynd.data.remoto.dto.LoginRequest;
 import br.edu.pucgoias.mynd.data.remoto.dto.PsicologaResponse;
@@ -54,4 +55,8 @@ public interface MyndApi {
     /** Contrato 3.12. 201 com a sessão; 409/422 quando o horário já não pode ser usado (RN01). */
     @POST("sessoes")
     Call<SessaoResponse> agendar(@Body SessaoRequest corpo);
+
+    /** Contrato 3.17. Sem corpo. A API aplica a RN02 e devolve se foi tardio. */
+    @POST("sessoes/{id}/cancelar")
+    Call<CancelamentoResponse> cancelar(@Path("id") long sessaoId);
 }

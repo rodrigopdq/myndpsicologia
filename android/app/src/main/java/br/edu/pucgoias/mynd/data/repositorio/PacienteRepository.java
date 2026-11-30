@@ -5,6 +5,7 @@ import android.content.Context;
 import androidx.annotation.NonNull;
 
 import java.time.LocalDate;
+import java.time.OffsetDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Function;
@@ -45,8 +46,13 @@ public class PacienteRepository {
     }
 
     /** RN01 é conferida de novo pela API; se o horário acabou de ser ocupado, vem a mensagem dela. */
-    public void agendar(long psicologaId, java.time.OffsetDateTime inicio, Retorno<Sessao> retorno) {
+    public void agendar(long psicologaId, OffsetDateTime inicio, Retorno<Sessao> retorno) {
         executar(api.agendar(new SessaoRequest(psicologaId, inicio)), SessaoResponse::paraDominio, retorno);
+    }
+
+    /** RN02: devolve true quando a API registrou como cancelamento tardio. */
+    public void cancelar(long sessaoId, Retorno<Boolean> retorno) {
+        executar(api.cancelar(sessaoId), resposta -> resposta.tardio, retorno);
     }
 
     // ===== Psicólogas e horários =====
