@@ -24,6 +24,7 @@ import br.edu.pucgoias.mynd.data.remoto.dto.LoginRequest;
 import br.edu.pucgoias.mynd.data.remoto.dto.TokenResponse;
 import br.edu.pucgoias.mynd.data.remoto.dto.UsuarioResumo;
 import br.edu.pucgoias.mynd.databinding.ActivityLoginBinding;
+import br.edu.pucgoias.mynd.ui.psicologa.PsicologaActivity;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
@@ -46,7 +47,7 @@ public class LoginActivity extends AppCompatActivity {
         usuarioLogado = new UsuarioLogado(this);
 
         // Já logado com token válido: vai direto para o app, sem mostrar o login.
-        if (usuarioLogado.estaLogado() && UsuarioResumo.PACIENTE.equals(usuarioLogado.getPerfil())) {
+        if (usuarioLogado.estaLogado()) {
             abrirTelaPrincipal();
             return;
         }
@@ -116,12 +117,7 @@ public class LoginActivity extends AppCompatActivity {
         });
     }
 
-    /** Por enquanto só o paciente tem telas; a psicóloga recebe um aviso. */
     private void tratarLoginOk(TokenResponse resposta) {
-        if (!UsuarioResumo.PACIENTE.equals(resposta.usuario.perfil)) {
-            mostrarMensagem(getString(R.string.aviso_area_psicologa));
-            return;
-        }
         usuarioLogado.salvar(resposta);
         abrirTelaPrincipal();
     }
@@ -185,8 +181,10 @@ public class LoginActivity extends AppCompatActivity {
 
     // ===== Navegação e utilitários =====
 
+    /** US04: cada perfil cai na sua área, com o seu menu. */
     private void abrirTelaPrincipal() {
-        startActivity(new Intent(this, MainActivity.class));
+        boolean psicologa = UsuarioResumo.PSICOLOGA.equals(usuarioLogado.getPerfil());
+        startActivity(new Intent(this, psicologa ? PsicologaActivity.class : MainActivity.class));
         finish();
     }
 

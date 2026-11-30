@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/psi_inicio_eyebrow"
+            android:textAppearance="?attr/textAppearanceLabelMedium"
+            android:textColor="@color/sage_700" />
+
+        <TextView
+            android:id="@+id/textSaudacao"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textAppearance="?attr/textAppearanceHeadlineSmall" />
+
+        <!-- Próxima sessão -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            app:cardBackgroundColor="@color/sage_700"
+            app:cardCornerRadius="20dp"
+            app:cardElevation="0dp"
+            app:strokeWidth="0dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="18dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/home_proxima_sessao"
+                    android:textAppearance="?attr/textAppearanceLabelMedium"
+                    android:textColor="@color/sage_100" />
+
+                <TextView
+                    android:id="@+id/textProximaPaciente"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:textAppearance="?attr/textAppearanceTitleLarge"
+                    android:textColor="@color/white" />
+
+                <TextView
+                    android:id="@+id/textProximaQuando"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:textAppearance="?attr/textAppearanceBodyMedium"
+                    android:textColor="@color/sage_100" />
+
+            </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Resumo da semana -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="@string/psi_inicio_semana"
+            android:textAppearance="?attr/textAppearanceTitleMedium"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                style="@style/Widget.Mynd.PsiIndicador"
+                android:layout_marginEnd="6dp">
+
+                <TextView
+                    android:id="@+id/textSemanaAgendadas"
+                    style="@style/Widget.Mynd.PsiIndicadorNumero" />
+
+                <TextView
+                    style="@style/Widget.Mynd.PsiIndicadorRotulo"
+                    android:text="@string/sessoes_filtro_agendadas" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                style="@style/Widget.Mynd.PsiIndicador"
+                android:layout_marginStart="6dp"
+                android:layout_marginEnd="6dp">
+
+                <TextView
+                    android:id="@+id/textSemanaRealizadas"
+                    style="@style/Widget.Mynd.PsiIndicadorNumero" />
+
+                <TextView
+                    style="@style/Widget.Mynd.PsiIndicadorRotulo"
+                    android:text="@string/sessoes_filtro_realizadas" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                style="@style/Widget.Mynd.PsiIndicador"
+                android:layout_marginStart="6dp">
+
+                <TextView
+                    android:id="@+id/textSemanaFaltas"
+                    style="@style/Widget.Mynd.PsiIndicadorNumero" />
+
+                <TextView
+                    style="@style/Widget.Mynd.PsiIndicadorRotulo"
+                    android:text="@string/psi_filtro_faltas" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/botaoAtualizar"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="end"
+            android:layout_marginTop="4dp"
+            android:minHeight="48dp"
+            android:text="@string/psi_atualizar"
+            android:textColor="@color/sage_700" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/botaoSair"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:minHeight="48dp"
+            android:text="@string/psi_sair"
+            android:textColor="@color/terracotta_dark" />
+
+    </LinearLayout>
+
+</ScrollView>

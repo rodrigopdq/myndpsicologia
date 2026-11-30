@@ -36,6 +36,12 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
+        <!-- Área da psicóloga: aberta pelo login quando o perfil é PSICOLOGA. -->
+        <activity
+            android:name=".ui.psicologa.PsicologaActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
     </application>
 
 </manifest>

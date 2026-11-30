@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Menu da psicóloga. Os ids são os mesmos dos destinos em nav_psicologa.xml. -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/inicioPsicologaFragment"
+        android:icon="@drawable/ic_home"
+        android:title="@string/menu_inicio" />
+
+    <item
+        android:id="@+id/sessoesPsicologaFragment"
+        android:icon="@drawable/ic_sessoes"
+        android:title="@string/menu_sessoes" />
+
+    <item
+        android:id="@+id/pacientesFragment"
+        android:icon="@drawable/ic_pacientes"
+        android:title="@string/psi_menu_pacientes" />
+
+    <item
+        android:id="@+id/disponibilidadeFragment"
+        android:icon="@drawable/ic_relogio"
+        android:title="@string/psi_menu_disponibilidade" />
+
+</menu>

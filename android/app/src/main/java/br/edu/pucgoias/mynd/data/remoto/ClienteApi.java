@@ -42,6 +42,7 @@ public final class ClienteApi {
 
     private static Retrofit retrofit;
     private static MyndApi api;
+    private static MyndApiPsicologa apiPsicologa;
 
     private ClienteApi() {
     }
@@ -52,6 +53,14 @@ public final class ClienteApi {
             api = retrofit(context).create(MyndApi.class);
         }
         return api;
+    }
+
+    /** Rotas da área da psicóloga, com o mesmo Retrofit (mesmo token, datas e tratamento do 401). */
+    public static synchronized MyndApiPsicologa psicologa(Context context) {
+        if (apiPsicologa == null) {
+            apiPsicologa = retrofit(context).create(MyndApiPsicologa.class);
+        }
+        return apiPsicologa;
     }
 
     /** Monta o Retrofit uma vez; outras interfaces de rotas podem reaproveitá-lo. */
