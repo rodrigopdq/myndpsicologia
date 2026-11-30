@@ -8,27 +8,27 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
-import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.time.LocalTime;
+import com.google.android.material.snackbar.Snackbar;
+
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.stream.Collectors;
 
 import br.edu.pucgoias.mynd.R;
+import br.edu.pucgoias.mynd.data.repositorio.PacienteRepository;
+import br.edu.pucgoias.mynd.data.repositorio.Retorno;
 import br.edu.pucgoias.mynd.databinding.FragmentSessoesBinding;
 import br.edu.pucgoias.mynd.domain.Sessao;
 import br.edu.pucgoias.mynd.domain.StatusSessao;
 
 public class SessoesFragment extends Fragment {
 
-    private static final int DURACAO_SESSAO_MINUTOS = 50;
-
     private enum Filtro { TODAS, AGENDADAS, REALIZADAS, CANCELADAS }
 
     private FragmentSessoesBinding binding;
     private final SessoesAdapter adapter = new SessoesAdapter();
+    private PacienteRepository repositorio;
 
     private List<Sessao> todasAsSessoes = new ArrayList<>();
     private Filtro filtroAtual = Filtro.TODAS;
@@ -42,15 +42,52 @@ public class SessoesFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         binding = FragmentSessoesBinding.bind(view);
+        repositorio = new PacienteRepository(requireContext());
 
         binding.listaSessoes.setLayoutManager(new LinearLayoutManager(requireContext()));
         binding.listaSessoes.setAdapter(adapter);
 
         configurarFiltros();
         configurarOrdenacao();
+        carregarSessoes();
+    }
 
-        todasAsSessoes = criarSessoesDeExemplo();
-        atualizarLista();
+    // ===== Busca na API =====
+
+    /** Busca todas as sessões; filtro e ordenação são feitos aqui na tela. */
+    private void carregarSessoes() {
+        mostrarCarregando(true);
+        repositorio.listarSessoes(new Retorno<>() {
+            @Override
+            public void sucesso(List<Sessao> sessoes) {
+                if (binding == null) {
+                    return; // a pessoa saiu da tela antes da resposta
+                }
+                mostrarCarregando(false);
+                todasAsSessoes = sessoes;
+                atualizarLista();
+            }
+
+            @Override
+            public void erro(String mensagem) {
+                if (binding == null) {
+                    return;
+                }
+                mostrarCarregando(false);
+                atualizarLista();
+                Snackbar.make(binding.getRoot(), mensagem, Snackbar.LENGTH_INDEFINITE)
+                        .setAction(R.string.acao_tentar_de_novo, v -> carregarSessoes())
+                        .show();
+            }
+        });
+    }
+
+    private void mostrarCarregando(boolean carregando) {
+        binding.progressoSessoes.setVisibility(carregando ? View.VISIBLE : View.GONE);
+        if (carregando) {
+            binding.listaSessoes.setVisibility(View.GONE);
+            binding.estadoVazio.setVisibility(View.GONE);
+        }
     }
 
     // ===== Configuração =====
@@ -113,27 +150,6 @@ public class SessoesFragment extends Fragment {
             default:
                 return true;
         }
-    }
-
-    // ===== Dados de exemplo (serão substituídos pela API) =====
-
-    private List<Sessao> criarSessoesDeExemplo() {
-        LocalDate hoje = LocalDate.now();
-        List<Sessao> sessoes = new ArrayList<>();
-        sessoes.add(sessao(1, hoje.plusDays(5), 15, 30, "Dra. Ana Beatriz", StatusSessao.AGENDADA));
-        sessoes.add(sessao(2, hoje.plusDays(12), 10, 0, "Dra. Ana Beatriz", StatusSessao.AGENDADA));
-        sessoes.add(sessao(3, hoje.minusDays(2), 15, 30, "Dra. Ana Beatriz", StatusSessao.REALIZADA));
-        sessoes.add(sessao(4, hoje.minusDays(9), 15, 30, "Dra. Ana Beatriz", StatusSessao.REALIZADA));
-        sessoes.add(sessao(5, hoje.minusDays(16), 14, 0, "Dr. Lucas Almeida", StatusSessao.CANCELAMENTO_TARDIO));
-        sessoes.add(sessao(6, hoje.minusDays(23), 15, 30, "Dra. Ana Beatriz", StatusSessao.FALTA));
-        sessoes.add(sessao(7, hoje.minusDays(30), 9, 0, "Dr. Lucas Almeida", StatusSessao.CANCELADA));
-        return sessoes;
-    }
-
-    private Sessao sessao(long id, LocalDate data, int hora, int minuto,
-                          String psicologa, StatusSessao status) {
-        LocalDateTime inicio = LocalDateTime.of(data, LocalTime.of(hora, minuto));
-        return new Sessao(id, inicio, inicio.plusMinutes(DURACAO_SESSAO_MINUTOS), psicologa, status);
     }
 
     @Override

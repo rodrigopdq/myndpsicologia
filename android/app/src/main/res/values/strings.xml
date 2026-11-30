@@ -42,7 +42,7 @@
     <string name="erro_sem_conexao">Não foi possível falar com o servidor. Verifique a internet e tente de novo.</string>
     <string name="erro_inesperado">Algo deu errado. Tente novamente.</string>
     <string name="aviso_servidor_acordando">Conectando… a primeira vez do dia pode levar até 1 minuto.</string>
-    <string name="aviso_area_psicologa">A área da psicóloga chega na próxima versão do app.</string>
+    <string name="acao_tentar_de_novo">Tentar de novo</string>
     <string name="aviso_sessao_expirada">Sua sessão expirou. Entre de novo para continuar.</string>
 
     <!-- Tela Início -->
