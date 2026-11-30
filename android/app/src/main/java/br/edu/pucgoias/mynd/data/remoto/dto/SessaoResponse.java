@@ -2,6 +2,7 @@ package br.edu.pucgoias.mynd.data.remoto.dto;
 
 import java.time.OffsetDateTime;
 
+import br.edu.pucgoias.mynd.domain.Sessao;
 import br.edu.pucgoias.mynd.domain.StatusSessao;
 
 /**
@@ -32,5 +33,13 @@ public class SessaoResponse {
         public long id;
         public String nome;
         public String crp;
+    }
+
+    /**
+     * Converte para o objeto que as telas usam.
+     * A API já manda o horário de Brasília (-03:00), então basta tirar o fuso.
+     */
+    public Sessao paraDominio() {
+        return new Sessao(id, inicio.toLocalDateTime(), fim.toLocalDateTime(), psicologa.nome, status);
     }
 }
