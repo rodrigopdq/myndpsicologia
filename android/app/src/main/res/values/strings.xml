@@ -79,7 +79,10 @@
     <string name="agenda_selecione_horario">Selecione um horário</string>
     <string name="agenda_confirmar">Confirmar agendamento</string>
     <string name="agenda_aviso_cancelamento">Cancelamento sem custo até 24 horas antes da sessão.</string>
-    <string name="agenda_confirmado_exemplo">Agendamento de exemplo: a confirmação real chega com o backend.</string>
+    <string name="agenda_sem_horarios">Nenhum horário livre neste dia. Tente outro dia ou a próxima semana.</string>
+    <string name="agenda_feriado">Feriado nacional: não há atendimento neste dia.</string>
+    <string name="agenda_sem_psicologa">Nenhuma psicóloga disponível no momento.</string>
+    <string name="agenda_sessao_agendada">Sessão agendada para %1$s às %2$s.</string>
 
     <!-- Tela Sessões -->
     <string name="sessoes_subtitulo">Acompanhe suas próximas consultas e o histórico.</string>

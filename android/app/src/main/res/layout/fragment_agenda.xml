@@ -159,7 +159,29 @@
                     android:textAppearance="?attr/textAppearanceTitleLarge"
                     android:textSize="17sp" />
 
+                <!-- Carregando os horários da semana -->
+                <com.google.android.material.progressindicator.CircularProgressIndicator
+                    android:id="@+id/progressoHorarios"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="16dp"
+                    android:indeterminate="true"
+                    android:visibility="gone"
+                    app:indicatorColor="@color/sage_700" />
+
+                <!-- Sem horários, feriado ou erro -->
                 <TextView
+                    android:id="@+id/textAvisoHorarios"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:textAppearance="?attr/textAppearanceBodyMedium"
+                    android:textColor="@color/muted"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/textManha"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
@@ -176,6 +198,7 @@
                     app:singleSelection="true" />
 
                 <TextView
+                    android:id="@+id/textTarde"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"

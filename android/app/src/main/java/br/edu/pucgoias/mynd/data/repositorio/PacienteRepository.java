@@ -4,13 +4,18 @@ import android.content.Context;
 
 import androidx.annotation.NonNull;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Function;
 
 import br.edu.pucgoias.mynd.R;
 import br.edu.pucgoias.mynd.data.remoto.ClienteApi;
 import br.edu.pucgoias.mynd.data.remoto.MyndApi;
+import br.edu.pucgoias.mynd.data.remoto.dto.DiaHorariosResponse;
 import br.edu.pucgoias.mynd.data.remoto.dto.ErroResposta;
+import br.edu.pucgoias.mynd.data.remoto.dto.PsicologaResponse;
+import br.edu.pucgoias.mynd.data.remoto.dto.SessaoRequest;
 import br.edu.pucgoias.mynd.data.remoto.dto.SessaoResponse;
 import br.edu.pucgoias.mynd.domain.Sessao;
 import retrofit2.Call;
@@ -36,29 +41,56 @@ public class PacienteRepository {
 
     /** Todas as sessões do paciente, já convertidas para o objeto das telas. */
     public void listarSessoes(Retorno<List<Sessao>> retorno) {
-        api.listarSessoes().enqueue(new Callback<>() {
+        executar(api.listarSessoes(), PacienteRepository::paraDominio, retorno);
+    }
+
+    /** RN01 é conferida de novo pela API; se o horário acabou de ser ocupado, vem a mensagem dela. */
+    public void agendar(long psicologaId, java.time.OffsetDateTime inicio, Retorno<Sessao> retorno) {
+        executar(api.agendar(new SessaoRequest(psicologaId, inicio)), SessaoResponse::paraDominio, retorno);
+    }
+
+    // ===== Psicólogas e horários =====
+
+    public void listarPsicologas(Retorno<List<PsicologaResponse>> retorno) {
+        executar(api.listarPsicologas(), lista -> lista, retorno);
+    }
+
+    public void horariosLivres(long psicologaId, LocalDate inicio, LocalDate fim,
+                               Retorno<List<DiaHorariosResponse>> retorno) {
+        executar(api.horariosLivres(psicologaId, inicio, fim), lista -> lista, retorno);
+    }
+
+    // ===== Chamada genérica =====
+
+    /**
+     * Faz a chamada em segundo plano e devolve o resultado na thread principal.
+     * @param converter transforma o que a API devolve no que a tela usa
+     */
+    private <A, T> void executar(Call<A> chamada, Function<A, T> converter, Retorno<T> retorno) {
+        chamada.enqueue(new Callback<>() {
             @Override
-            public void onResponse(@NonNull Call<List<SessaoResponse>> call,
-                                   @NonNull Response<List<SessaoResponse>> resposta) {
-                if (!resposta.isSuccessful() || resposta.body() == null) {
+            public void onResponse(@NonNull Call<A> call, @NonNull Response<A> resposta) {
+                if (resposta.isSuccessful() && resposta.body() != null) {
+                    retorno.sucesso(converter.apply(resposta.body()));
+                } else {
                     retorno.erro(mensagemDoErro(resposta));
-                    return;
                 }
-                List<Sessao> sessoes = new ArrayList<>();
-                for (SessaoResponse item : resposta.body()) {
-                    sessoes.add(item.paraDominio());
-                }
-                retorno.sucesso(sessoes);
             }
 
             @Override
-            public void onFailure(@NonNull Call<List<SessaoResponse>> call, @NonNull Throwable erro) {
+            public void onFailure(@NonNull Call<A> call, @NonNull Throwable erro) {
                 retorno.erro(context.getString(R.string.erro_sem_conexao));
             }
         });
     }
 
-    // ===== Erros =====
+    private static List<Sessao> paraDominio(List<SessaoResponse> lista) {
+        List<Sessao> sessoes = new ArrayList<>();
+        for (SessaoResponse item : lista) {
+            sessoes.add(item.paraDominio());
+        }
+        return sessoes;
+    }
 
     /** Traduz o erro da API (contrato 1.6) numa mensagem pronta para a tela. */
     private String mensagemDoErro(Response<?> resposta) {
