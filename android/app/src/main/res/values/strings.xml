@@ -66,6 +66,7 @@
 
     <!-- Tela Agenda -->
     <string name="agenda_subtitulo">Selecione o melhor momento para você.</string>
+    <string name="agenda_com_quem">Com quem você quer agendar?</string>
     <string name="agenda_semana_anterior">Semana anterior</string>
     <string name="agenda_proxima_semana">Próxima semana</string>
     <string name="agenda_horarios">Horários disponíveis</string>

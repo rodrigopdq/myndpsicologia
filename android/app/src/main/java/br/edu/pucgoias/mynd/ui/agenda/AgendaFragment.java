@@ -62,9 +62,9 @@ public class AgendaFragment extends Fragment {
     private LocalDate diaSelecionado = hoje;
     private String horarioSelecionado;
 
-    /** Psicóloga com quem o paciente agenda (a primeira da lista da API). */
+    /** Psicóloga escolhida nos chips do topo. */
     private PsicologaResponse psicologa;
-    /** Horários livres da semana exibida, por dia. */
+    /** Horários livres da semana exibida, por dia, da psicóloga escolhida. */
     private final Map<LocalDate, DiaHorariosResponse> horariosDaSemana = new HashMap<>();
     private boolean enviando;
 
@@ -82,12 +82,12 @@ public class AgendaFragment extends Fragment {
 
         configurarCliques();
         atualizarSemana();
-        carregarPsicologa();
+        carregarPsicologas();
     }
 
     // ===== Busca na API =====
 
-    private void carregarPsicologa() {
+    private void carregarPsicologas() {
         mostrarCarregandoHorarios(true);
         repositorio.listarPsicologas(new Retorno<>() {
             @Override
@@ -100,10 +100,7 @@ public class AgendaFragment extends Fragment {
                     mostrarAviso(getString(R.string.agenda_sem_psicologa));
                     return;
                 }
-                psicologa = psicologas.get(0);
-                binding.textNomePsicologa.setText(psicologa.nome);
-                binding.textAbordagem.setText(psicologa.abordagem);
-                carregarHorariosDaSemana();
+                criarChipsDePsicologas(psicologas);
             }
 
             @Override
@@ -112,7 +109,7 @@ public class AgendaFragment extends Fragment {
                     return;
                 }
                 mostrarCarregandoHorarios(false);
-                mostrarErro(mensagem, () -> carregarPsicologa());
+                mostrarErro(mensagem, () -> carregarPsicologas());
             }
         });
     }
@@ -123,15 +120,15 @@ public class AgendaFragment extends Fragment {
             return;
         }
         LocalDate semanaPedida = inicioDaSemanaExibida;
+        long psicologaPedida = psicologa.id;
         LocalDate inicio = semanaPedida.isBefore(hoje) ? hoje : semanaPedida;
         LocalDate fim = semanaPedida.plusDays(6);
 
         mostrarCarregandoHorarios(true);
-        repositorio.horariosLivres(psicologa.id, inicio, fim, new Retorno<>() {
+        repositorio.horariosLivres(psicologaPedida, inicio, fim, new Retorno<>() {
             @Override
             public void sucesso(List<DiaHorariosResponse> diasLivres) {
-                // Ignora a resposta se a pessoa já mudou de semana enquanto esperava.
-                if (binding == null || !semanaPedida.equals(inicioDaSemanaExibida)) {
+                if (binding == null || respostaVelha(semanaPedida, psicologaPedida)) {
                     return;
                 }
                 horariosDaSemana.clear();
@@ -144,13 +141,19 @@ public class AgendaFragment extends Fragment {
 
             @Override
             public void erro(String mensagem) {
-                if (binding == null || !semanaPedida.equals(inicioDaSemanaExibida)) {
+                if (binding == null || respostaVelha(semanaPedida, psicologaPedida)) {
                     return;
                 }
                 mostrarCarregandoHorarios(false);
                 mostrarErro(mensagem, () -> carregarHorariosDaSemana());
             }
         });
+    }
+
+    /** A pessoa trocou de semana ou de psicóloga enquanto esperava: ignora a resposta antiga. */
+    private boolean respostaVelha(LocalDate semanaPedida, long psicologaPedida) {
+        return !semanaPedida.equals(inicioDaSemanaExibida)
+                || psicologa == null || psicologa.id != psicologaPedida;
     }
 
     private void confirmarAgendamento() {
@@ -186,6 +189,34 @@ public class AgendaFragment extends Fragment {
                 carregarHorariosDaSemana();
             }
         });
+    }
+
+    // ===== Escolha da psicóloga =====
+
+    private void criarChipsDePsicologas(List<PsicologaResponse> psicologas) {
+        binding.grupoPsicologas.removeAllViews();
+        LayoutInflater inflater = getLayoutInflater();
+        for (PsicologaResponse item : psicologas) {
+            Chip chip = ItemHorarioBinding.inflate(inflater, binding.grupoPsicologas, false).getRoot();
+            chip.setId(View.generateViewId());
+            chip.setText(item.nome);
+            chip.setOnCheckedChangeListener((botao, marcado) -> {
+                if (marcado) {
+                    selecionarPsicologa(item);
+                }
+            });
+            binding.grupoPsicologas.addView(chip);
+        }
+        // Começa com a primeira; o paciente troca tocando em outro nome.
+        ((Chip) binding.grupoPsicologas.getChildAt(0)).setChecked(true);
+    }
+
+    private void selecionarPsicologa(PsicologaResponse escolhida) {
+        psicologa = escolhida;
+        binding.textNomePsicologa.setText(escolhida.nome);
+        binding.textAbordagem.setText(escolhida.abordagem);
+        horariosDaSemana.clear();
+        carregarHorariosDaSemana();
     }
 
     // ===== Configuração =====
