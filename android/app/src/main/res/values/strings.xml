@@ -36,8 +36,19 @@
     <string name="erro_cpf_invalido">CPF inválido.</string>
     <string name="erro_telefone_invalido">Informe DDD e número (10 ou 11 dígitos).</string>
 
+
+    <!-- Respostas da API -->
+    <string name="erro_login_invalido">E-mail ou senha inválidos.</string>
+    <string name="erro_sem_conexao">Não foi possível falar com o servidor. Verifique a internet e tente de novo.</string>
+    <string name="erro_inesperado">Algo deu errado. Tente novamente.</string>
+    <string name="aviso_servidor_acordando">Conectando… a primeira vez do dia pode levar até 1 minuto.</string>
+    <string name="aviso_area_psicologa">A área da psicóloga chega na próxima versão do app.</string>
+
     <!-- Tela Início -->
     <string name="home_chip">Seu espaço de cuidado</string>
+    <string name="home_saudacao_dia">Bom dia, %1$s.</string>
+    <string name="home_saudacao_tarde">Boa tarde, %1$s.</string>
+    <string name="home_saudacao_noite">Boa noite, %1$s.</string>
     <string name="home_mensagem">Cuidar da mente é um processo. Vamos dar mais um passo com tranquilidade hoje?</string>
     <string name="home_proxima_sessao">Próxima sessão</string>
     <string name="home_ver_agenda">Ver agenda</string>
