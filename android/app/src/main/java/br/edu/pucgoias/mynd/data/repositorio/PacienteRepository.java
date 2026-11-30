@@ -15,6 +15,7 @@ import br.edu.pucgoias.mynd.data.remoto.ClienteApi;
 import br.edu.pucgoias.mynd.data.remoto.MyndApi;
 import br.edu.pucgoias.mynd.data.remoto.dto.DiaHorariosResponse;
 import br.edu.pucgoias.mynd.data.remoto.dto.ErroResposta;
+import br.edu.pucgoias.mynd.data.remoto.dto.JornadaResponse;
 import br.edu.pucgoias.mynd.data.remoto.dto.PsicologaResponse;
 import br.edu.pucgoias.mynd.data.remoto.dto.SessaoRequest;
 import br.edu.pucgoias.mynd.data.remoto.dto.SessaoResponse;
@@ -69,6 +70,12 @@ public class PacienteRepository {
     public void horariosLivres(long psicologaId, LocalDate inicio, LocalDate fim,
                                Retorno<List<DiaHorariosResponse>> retorno) {
         executar(api.horariosLivres(psicologaId, inicio, fim), lista -> lista, retorno);
+    }
+
+    // ===== Jornada =====
+
+    public void jornada(Retorno<JornadaResponse> retorno) {
+        executar(api.jornada(), resposta -> resposta, retorno);
     }
 
     // ===== Chamada genérica =====

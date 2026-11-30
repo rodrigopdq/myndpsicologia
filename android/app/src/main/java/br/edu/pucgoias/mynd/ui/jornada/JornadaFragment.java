@@ -8,13 +8,17 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
+import com.google.android.material.snackbar.Snackbar;
+
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
 import br.edu.pucgoias.mynd.R;
+import br.edu.pucgoias.mynd.data.remoto.dto.JornadaResponse;
+import br.edu.pucgoias.mynd.data.repositorio.PacienteRepository;
+import br.edu.pucgoias.mynd.data.repositorio.Retorno;
 import br.edu.pucgoias.mynd.databinding.FragmentJornadaBinding;
 import br.edu.pucgoias.mynd.databinding.ItemEvolucaoBinding;
 
@@ -26,18 +30,8 @@ public class JornadaFragment extends Fragment {
     private static final DateTimeFormatter FORMATO_MARCO =
             DateTimeFormatter.ofPattern("dd 'de' MMMM", PORTUGUES);
 
-    // Um registro compartilhado pela psicóloga (campos de "evolucoes" no GET /jornada).
-    private static final class Marco {
-        final LocalDate data;
-        final String texto;
-
-        Marco(LocalDate data, String texto) {
-            this.data = data;
-            this.texto = texto;
-        }
-    }
-
     private FragmentJornadaBinding binding;
+    private PacienteRepository repositorio;
 
     public JornadaFragment() {
         super(R.layout.fragment_jornada);
@@ -47,24 +41,48 @@ public class JornadaFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         binding = FragmentJornadaBinding.bind(view);
-        preencherComDadosDeExemplo();
+        repositorio = new PacienteRepository(requireContext());
+        carregarJornada();
     }
 
-    // ===== Dados de exemplo (seguem o formato do GET /jornada do contrato) =====
+    // ===== Busca na API =====
 
-    private void preencherComDadosDeExemplo() {
-        LocalDate hoje = LocalDate.now();
+    private void carregarJornada() {
+        mostrarCarregando();
+        repositorio.jornada(new Retorno<>() {
+            @Override
+            public void sucesso(JornadaResponse jornada) {
+                if (binding == null || jornada == null) {
+                    return;
+                }
+                LocalDate proxima = jornada.proximaSessao == null
+                        ? null
+                        : jornada.proximaSessao.toLocalDate();
+                mostrarResumo(jornada.totalSessoes, jornada.inicioProcesso, jornada.frequencia, proxima);
+                mostrarMarcos(jornada.evolucoes);
+            }
 
-        mostrarResumo(6, hoje.minusDays(48), "SEMANAL", hoje.plusDays(5));
+            @Override
+            public void erro(String mensagem) {
+                if (binding == null) {
+                    return;
+                }
+                Snackbar.make(binding.getRoot(), mensagem, Snackbar.LENGTH_INDEFINITE)
+                        .setAction(R.string.acao_tentar_de_novo, v -> carregarJornada())
+                        .show();
+            }
+        });
+    }
 
-        List<Marco> marcos = new ArrayList<>();
-        marcos.add(new Marco(hoje.minusDays(2),
-                "Trabalhamos a identificação de situações que despertam ansiedade e novas formas de acolher esses momentos."));
-        marcos.add(new Marco(hoje.minusDays(9),
-                "Pequenas pausas conscientes foram incluídas na rotina como apoio à regulação emocional."));
-        marcos.add(new Marco(hoje.minusDays(16),
-                "Definimos objetivos terapêuticos e construímos um espaço seguro para o processo."));
-        mostrarMarcos(marcos);
+    /** Enquanto a resposta não chega, mostra "—" em vez de números de exemplo. */
+    private void mostrarCarregando() {
+        String semDado = getString(R.string.jornada_sem_dado);
+        binding.textTotalSessoes.setText(semDado);
+        binding.textInicioProcesso.setText(semDado);
+        binding.textFrequencia.setText(semDado);
+        binding.textProximaSessao.setText(semDado);
+        binding.listaMarcos.removeAllViews();
+        binding.textVazio.setVisibility(View.GONE);
     }
 
     // ===== Preenchimento da tela =====
@@ -77,17 +95,21 @@ public class JornadaFragment extends Fragment {
         binding.textProximaSessao.setText(formatarCurto(proximaSessao));
     }
 
-    private void mostrarMarcos(List<Marco> marcos) {
+    /** RN04: a API já manda só as evoluções compartilhadas, da mais recente para a mais antiga. */
+    private void mostrarMarcos(@Nullable List<JornadaResponse.Evolucao> evolucoes) {
         binding.listaMarcos.removeAllViews();
-        LayoutInflater inflater = getLayoutInflater();
-
-        for (Marco marco : marcos) {
-            ItemEvolucaoBinding item = ItemEvolucaoBinding.inflate(inflater, binding.listaMarcos, true);
-            item.textData.setText(FORMATO_MARCO.format(marco.data));
-            item.textTexto.setText(marco.texto);
+        boolean vazia = evolucoes == null || evolucoes.isEmpty();
+        binding.textVazio.setVisibility(vazia ? View.VISIBLE : View.GONE);
+        if (vazia) {
+            return;
         }
 
-        binding.textVazio.setVisibility(marcos.isEmpty() ? View.VISIBLE : View.GONE);
+        LayoutInflater inflater = getLayoutInflater();
+        for (JornadaResponse.Evolucao evolucao : evolucoes) {
+            ItemEvolucaoBinding item = ItemEvolucaoBinding.inflate(inflater, binding.listaMarcos, true);
+            item.textData.setText(FORMATO_MARCO.format(evolucao.dataSessao));
+            item.textTexto.setText(evolucao.texto);
+        }
     }
 
     // ===== Utilitários =====
