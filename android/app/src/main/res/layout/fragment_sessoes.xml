@@ -89,6 +89,22 @@
 
     </LinearLayout>
 
+    <!-- Sem conexão: a lista vem da cópia do aparelho (R5) -->
+    <TextView
+        android:id="@+id/textOffline"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
+        android:layout_marginEnd="20dp"
+        android:layout_marginBottom="8dp"
+        android:background="@drawable/bg_icone_rapido"
+        android:backgroundTint="@color/blush"
+        android:padding="12dp"
+        android:text="@string/sessoes_offline"
+        android:textAppearance="?attr/textAppearanceBodySmall"
+        android:textColor="@color/terracotta_dark"
+        android:visibility="gone" />
+
     <!-- Lista e estado vazio -->
     <FrameLayout
         android:layout_width="match_parent"

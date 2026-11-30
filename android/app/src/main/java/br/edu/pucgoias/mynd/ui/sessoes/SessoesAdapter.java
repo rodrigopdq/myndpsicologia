@@ -1,5 +1,6 @@
 package br.edu.pucgoias.mynd.ui.sessoes;
 
+import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.res.ColorStateList;
 import android.view.LayoutInflater;
@@ -37,9 +38,21 @@ public class SessoesAdapter extends ListAdapter<Sessao, SessoesAdapter.SessaoVie
 
     private final AoCancelar aoCancelar;
 
+    /** Sem conexão (lista do aparelho) não dá para cancelar: a ação precisa do servidor. */
+    private boolean podeCancelar = true;
+
     public SessoesAdapter(AoCancelar aoCancelar) {
         super(COMPARADOR);
         this.aoCancelar = aoCancelar;
+    }
+
+    /** Conexão caiu ou voltou: todos os cards mudam (o Cancelar aparece ou some), então redesenha tudo. */
+    @SuppressLint("NotifyDataSetChanged")
+    public void setPodeCancelar(boolean podeCancelar) {
+        if (this.podeCancelar != podeCancelar) {
+            this.podeCancelar = podeCancelar;
+            notifyDataSetChanged();
+        }
     }
 
     @NonNull
@@ -52,12 +65,12 @@ public class SessoesAdapter extends ListAdapter<Sessao, SessoesAdapter.SessaoVie
 
     @Override
     public void onBindViewHolder(@NonNull SessaoViewHolder holder, int position) {
-        holder.preencher(getItem(position));
+        holder.preencher(getItem(position), podeCancelar);
     }
 
     // ===== ViewHolder: guarda as views de um card =====
 
-    static class SessaoViewHolder extends RecyclerView.ViewHolder {
+    public static class SessaoViewHolder extends RecyclerView.ViewHolder {
 
         private final ItemSessaoBinding binding;
         private final AoCancelar aoCancelar;
@@ -68,7 +81,7 @@ public class SessoesAdapter extends ListAdapter<Sessao, SessoesAdapter.SessaoVie
             this.aoCancelar = aoCancelar;
         }
 
-        void preencher(Sessao sessao) {
+        void preencher(Sessao sessao, boolean comConexao) {
             Context contexto = binding.getRoot().getContext();
 
             String mes = sessao.getInicio().getMonth().getDisplayName(TextStyle.SHORT, PORTUGUES);
@@ -83,12 +96,13 @@ public class SessoesAdapter extends ListAdapter<Sessao, SessoesAdapter.SessaoVie
                     FORMATO_HORA.format(sessao.getFim())));
 
             pintarStatus(contexto, sessao.getStatus());
-            mostrarBotaoCancelar(contexto, sessao);
+            mostrarBotaoCancelar(contexto, sessao, comConexao);
         }
 
-        /** RN02: só sessão AGENDADA que ainda não começou pode ser cancelada. */
-        private void mostrarBotaoCancelar(Context contexto, Sessao sessao) {
-            boolean podeCancelar = sessao.getStatus() == StatusSessao.AGENDADA
+        /** RN02: só sessão AGENDADA que ainda não começou pode ser cancelada, e só com conexão. */
+        private void mostrarBotaoCancelar(Context contexto, Sessao sessao, boolean comConexao) {
+            boolean podeCancelar = comConexao
+                    && sessao.getStatus() == StatusSessao.AGENDADA
                     && sessao.getInicio().isAfter(LocalDateTime.now(FUSO_DO_NEGOCIO));
 
             binding.botaoCancelar.setVisibility(podeCancelar ? View.VISIBLE : View.GONE);
@@ -151,7 +165,7 @@ public class SessoesAdapter extends ListAdapter<Sessao, SessoesAdapter.SessaoVie
 
         @Override
         public boolean areContentsTheSame(@NonNull Sessao antiga, @NonNull Sessao nova) {
-            return antiga.getStatus() == nova.getStatus()
+            return antiga.getStatus().equals(nova.getStatus())
                     && antiga.getInicio().equals(nova.getInicio());
         }
     };

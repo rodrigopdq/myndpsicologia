@@ -22,6 +22,7 @@ import java.util.stream.Collectors;
 import br.edu.pucgoias.mynd.R;
 import br.edu.pucgoias.mynd.data.repositorio.PacienteRepository;
 import br.edu.pucgoias.mynd.data.repositorio.Retorno;
+import br.edu.pucgoias.mynd.data.repositorio.SessoesCarregadas;
 import br.edu.pucgoias.mynd.databinding.FragmentSessoesBinding;
 import br.edu.pucgoias.mynd.domain.Sessao;
 import br.edu.pucgoias.mynd.domain.StatusSessao;
@@ -63,20 +64,23 @@ public class SessoesFragment extends Fragment {
         carregarSessoes();
     }
 
-    // ===== Busca na API =====
+    // ===== Busca (API ou cópia do aparelho) =====
 
     /** Busca todas as sessões; filtro e ordenação são feitos aqui na tela. */
     private void carregarSessoes() {
         mostrarCarregando(true);
         repositorio.listarSessoes(new Retorno<>() {
             @Override
-            public void sucesso(List<Sessao> sessoes) {
+            public void sucesso(SessoesCarregadas carregadas) {
                 if (binding == null) {
                     return; // a pessoa saiu da tela antes da resposta
                 }
                 mostrarCarregando(false);
-                todasAsSessoes = sessoes;
-                Lembretes.sincronizar(requireContext(), sessoes);
+                todasAsSessoes = carregadas.sessoes;
+                Lembretes.sincronizar(requireContext(), carregadas.sessoes);
+                // R5: sem conexão, avisa e esconde o Cancelar (precisa do servidor).
+                binding.textOffline.setVisibility(carregadas.doAparelho ? View.VISIBLE : View.GONE);
+                adapter.setPodeCancelar(!carregadas.doAparelho);
                 atualizarLista();
             }
 
@@ -87,7 +91,7 @@ public class SessoesFragment extends Fragment {
                 }
                 mostrarCarregando(false);
                 atualizarLista();
-                Snackbar.make(binding.getRoot(), mensagem, Snackbar.LENGTH_INDEFINITE)
+                Snackbar.make(binding.getRoot(), mensagem, Snackbar.LENGTH_LONG)
                         .setAction(R.string.acao_tentar_de_novo, v -> carregarSessoes())
                         .show();
             }

@@ -20,12 +20,13 @@ public class UsuarioLogado {
     private static final String CHAVE_PERFIL = "perfil";
     private static final String CHAVE_NOME = "nome";
 
+    private final Context context;
     private final SharedPreferences preferencias;
 
     public UsuarioLogado(Context context) {
         // getApplicationContext evita prender uma Activity na memória.
-        this.preferencias = context.getApplicationContext()
-                .getSharedPreferences(ARQUIVO, Context.MODE_PRIVATE);
+        this.context = context.getApplicationContext();
+        this.preferencias = this.context.getSharedPreferences(ARQUIVO, Context.MODE_PRIVATE);
     }
 
     /** Chamado depois de um login ou cadastro que deu certo. */
@@ -65,8 +66,9 @@ public class UsuarioLogado {
         return preferencias.getString(CHAVE_NOME, null);
     }
 
-    /** Logout, ou quando a API responder 401 (token vencido). */
+    /** Logout ou 401: esquece o login e apaga a cópia local das sessões (US17). */
     public void sair() {
         preferencias.edit().clear().apply();
+        BancoLocal.apagarDadosDoUsuario(context);
     }
 }

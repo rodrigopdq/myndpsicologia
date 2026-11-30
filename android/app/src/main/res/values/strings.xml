@@ -109,6 +109,7 @@
     <string name="sessoes_cancelar_voltar">Manter sessão</string>
     <string name="sessoes_cancelada">Sessão cancelada.</string>
     <string name="sessoes_cancelada_tardio">Sessão cancelada. Ficou registrado como cancelamento tardio.</string>
+    <string name="sessoes_offline">Você está sem conexão. Mostrando as sessões salvas no aparelho; para agendar ou cancelar, conecte-se à internet.</string>
 
     <!-- Tela Jornada -->
     <string name="jornada_eyebrow">Acompanhamento terapêutico</string>

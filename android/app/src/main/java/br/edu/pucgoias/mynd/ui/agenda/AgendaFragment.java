@@ -321,7 +321,7 @@ public class AgendaFragment extends Fragment {
 
     private void mostrarErro(String mensagem, Runnable tentarDeNovo) {
         mostrarAviso(mensagem);
-        Snackbar.make(binding.getRoot(), mensagem, Snackbar.LENGTH_INDEFINITE)
+        Snackbar.make(binding.getRoot(), mensagem, Snackbar.LENGTH_LONG)
                 .setAction(R.string.acao_tentar_de_novo, v -> tentarDeNovo.run())
                 .show();
     }

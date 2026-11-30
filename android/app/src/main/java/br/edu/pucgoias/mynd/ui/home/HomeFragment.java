@@ -102,7 +102,7 @@ public class HomeFragment extends Fragment {
                 if (binding == null) {
                     return;
                 }
-                Snackbar.make(binding.getRoot(), mensagem, Snackbar.LENGTH_INDEFINITE)
+                Snackbar.make(binding.getRoot(), mensagem, Snackbar.LENGTH_LONG)
                         .setAction(R.string.acao_tentar_de_novo, v -> carregarProximaSessao())
                         .show();
             }

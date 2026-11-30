@@ -51,6 +51,8 @@ dependencies {
     implementation(libs.retrofit.converter.gson)
     implementation(libs.okhttp.logging)
     implementation(libs.work.runtime) // WorkManager: agenda o lembrete da sessão (R8)
+    implementation(libs.room.runtime) // Room: cópia local das sessões para o modo offline (R5)
+    annotationProcessor(libs.room.compiler)
     testImplementation(libs.junit)
     androidTestImplementation(libs.espresso.core)
     androidTestImplementation(libs.ext.junit)

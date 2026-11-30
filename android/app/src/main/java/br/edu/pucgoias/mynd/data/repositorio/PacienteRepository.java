@@ -1,6 +1,8 @@
 package br.edu.pucgoias.mynd.data.repositorio;
 
 import android.content.Context;
+import android.os.Handler;
+import android.os.Looper;
 
 import androidx.annotation.NonNull;
 
@@ -11,6 +13,9 @@ import java.util.List;
 import java.util.function.Function;
 
 import br.edu.pucgoias.mynd.R;
+import br.edu.pucgoias.mynd.data.local.BancoLocal;
+import br.edu.pucgoias.mynd.data.local.SessaoDao;
+import br.edu.pucgoias.mynd.data.local.SessaoEntity;
 import br.edu.pucgoias.mynd.data.remoto.ClienteApi;
 import br.edu.pucgoias.mynd.data.remoto.MyndApi;
 import br.edu.pucgoias.mynd.data.remoto.dto.DiaHorariosResponse;
@@ -26,24 +31,68 @@ import retrofit2.Response;
 
 /**
  * Camada de dados das telas do paciente (mesmo padrão do PsicologaRepository).
- * As telas pedem os dados aqui e não sabem que existe Retrofit.
- * É aqui que o cache local (Room) vai entrar para o modo offline.
+ * As telas pedem os dados aqui e não sabem se vieram da API ou do banco do aparelho.
  */
 public class PacienteRepository {
 
     private final MyndApi api;
+    private final SessaoDao sessaoDao;
     private final Context context;
+    private final Handler threadDaTela = new Handler(Looper.getMainLooper());
 
     public PacienteRepository(Context context) {
         this.context = context.getApplicationContext();
         this.api = ClienteApi.get(this.context);
+        this.sessaoDao = BancoLocal.get(this.context).sessaoDao();
     }
 
-    // ===== Sessões =====
+    // ===== Sessões (com cópia no aparelho, R5) =====
 
-    /** Todas as sessões do paciente, já convertidas para o objeto das telas. */
-    public void listarSessoes(Retorno<List<Sessao>> retorno) {
-        executar(api.listarSessoes(), PacienteRepository::paraDominio, retorno);
+    /** API primeiro; sem conexão, devolve a última cópia salva no aparelho. */
+    public void listarSessoes(Retorno<SessoesCarregadas> retorno) {
+        api.listarSessoes().enqueue(new Callback<>() {
+            @Override
+            public void onResponse(@NonNull Call<List<SessaoResponse>> call,
+                                   @NonNull Response<List<SessaoResponse>> resposta) {
+                if (!resposta.isSuccessful() || resposta.body() == null) {
+                    retorno.erro(mensagemDoErro(resposta));
+                    return;
+                }
+                List<Sessao> sessoes = paraDominio(resposta.body());
+                salvarCopia(sessoes);
+                retorno.sucesso(new SessoesCarregadas(sessoes, false));
+            }
+
+            @Override
+            public void onFailure(@NonNull Call<List<SessaoResponse>> call, @NonNull Throwable erro) {
+                lerCopia(retorno);
+            }
+        });
+    }
+
+    private void salvarCopia(List<Sessao> sessoes) {
+        List<SessaoEntity> linhas = new ArrayList<>();
+        for (Sessao sessao : sessoes) {
+            linhas.add(SessaoEntity.de(sessao));
+        }
+        BancoLocal.DISCO.execute(() -> sessaoDao.substituirTudo(linhas));
+    }
+
+    /** Lê o banco em segundo plano e devolve o resultado na thread da tela. */
+    private void lerCopia(Retorno<SessoesCarregadas> retorno) {
+        BancoLocal.DISCO.execute(() -> {
+            List<Sessao> salvas = new ArrayList<>();
+            for (SessaoEntity linha : sessaoDao.listar()) {
+                salvas.add(linha.paraDominio());
+            }
+            threadDaTela.post(() -> {
+                if (salvas.isEmpty()) {
+                    retorno.erro(context.getString(R.string.erro_sem_conexao));
+                } else {
+                    retorno.sucesso(new SessoesCarregadas(salvas, true));
+                }
+            });
+        });
     }
 
     /** Devolve null quando a API responde 204 (não há próxima sessão). */
