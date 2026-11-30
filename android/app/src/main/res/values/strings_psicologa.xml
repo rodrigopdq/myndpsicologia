@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Textos da área da psicóloga (Filipe). Separado de strings.xml para evitar conflitos de merge. -->
+<resources>
+
+    <!-- Menu -->
+    <string name="psi_menu_pacientes">Pacientes</string>
+    <string name="psi_menu_disponibilidade">Horários</string>
+
+    <!-- Geral -->
+    <string name="psi_tentar_de_novo">Tentar de novo</string>
+    <string name="psi_carregando">Carregando…</string>
+    <string name="psi_cancelar">Cancelar</string>
+    <string name="psi_salvar">Salvar</string>
+    <string name="psi_editar">Editar</string>
+    <string name="psi_excluir">Excluir</string>
+    <string name="psi_atualizar">Atualizar</string>
+    <string name="psi_sair">Sair da conta</string>
+    <string name="psi_erro_sessao_expirada">Sua sessão expirou. Saia e entre de novo.</string>
+
+    <!-- Início -->
+    <string name="psi_inicio_eyebrow">Painel da psicóloga</string>
+    <string name="psi_inicio_saudacao">Olá, %1$s.</string>
+    <string name="psi_inicio_sem_proxima">Nenhuma sessão agendada</string>
+    <string name="psi_inicio_semana">Esta semana</string>
+
+    <!-- Sessões -->
+    <string name="psi_sessoes_titulo">Sessões</string>
+    <string name="psi_sessoes_subtitulo">Marque presença ou falta depois que a sessão começar.</string>
+    <string name="psi_sessoes_vazio">Nenhuma sessão com este filtro.</string>
+    <string name="psi_filtro_faltas">Faltas</string>
+    <string name="psi_marcar_realizada">Realizada</string>
+    <string name="psi_marcar_falta">Faltou</string>
+    <string name="psi_marcada_realizada">Sessão marcada como realizada.</string>
+    <string name="psi_marcada_falta">Falta registrada.</string>
+    <string name="psi_sessao_do_dia">Sessão de %1$s</string>
+
+    <!-- Pacientes -->
+    <string name="psi_pacientes_titulo">Meus pacientes</string>
+    <string name="psi_pacientes_buscar">Buscar por nome</string>
+    <string name="psi_pacientes_vazio">Nenhum paciente encontrado.</string>
+    <plurals name="psi_pacientes_sessoes">
+        <item quantity="one">%1$d sessão realizada</item>
+        <item quantity="other">%1$d sessões realizadas</item>
+    </plurals>
+    <string name="psi_pacientes_ultima">" · última em %1$s"</string>
+    <string name="psi_pacientes_proxima">Próxima: %1$s</string>
+
+    <!-- Prontuário -->
+    <string name="psi_prontuario_titulo">Prontuário</string>
+    <string name="psi_prontuario_ajuda">A evolução só pode ser registrada em sessão realizada e só pode ser excluída nas primeiras 24 horas. Depois disso, é possível editar.</string>
+    <string name="psi_prontuario_vazio">Este paciente ainda não tem sessões.</string>
+    <string name="psi_registrar_evolucao">Registrar evolução</string>
+    <string name="psi_evolucao_editar">Editar evolução</string>
+    <string name="psi_evolucao_texto">Evolução da sessão</string>
+    <string name="psi_evolucao_compartilhar">Compartilhar com o paciente</string>
+    <string name="psi_evolucao_compartilhar_ajuda">O paciente vê só as evoluções compartilhadas, na tela Minha jornada.</string>
+    <string name="psi_evolucao_compartilhada">Compartilhada com o paciente</string>
+    <string name="psi_evolucao_privada">Privada</string>
+    <string name="psi_evolucao_erro_curta">Escreva pelo menos 10 caracteres.</string>
+    <string name="psi_evolucao_salva">Evolução salva.</string>
+    <string name="psi_evolucao_excluida">Evolução excluída.</string>
+    <string name="psi_evolucao_excluir_titulo">Excluir evolução?</string>
+    <string name="psi_evolucao_excluir_texto">Esta ação não pode ser desfeita.</string>
+
+    <!-- Disponibilidade -->
+    <string name="psi_disp_titulo">Minha disponibilidade</string>
+    <string name="psi_disp_subtitulo">Faixas em que os pacientes podem agendar. Cada sessão dura 50 minutos.</string>
+    <string name="psi_disp_vazio">Nenhuma faixa cadastrada. Toque em Nova faixa para começar.</string>
+    <string name="psi_disp_nova">Nova faixa</string>
+    <string name="psi_disp_editar">Editar faixa</string>
+    <string name="psi_disp_dia">Dia da semana</string>
+    <string name="psi_disp_inicio">Início</string>
+    <string name="psi_disp_fim">Fim</string>
+    <string name="psi_disp_erro_ordem">O fim precisa ser depois do início.</string>
+    <string name="psi_disp_erro_curta">A faixa precisa ter pelo menos 50 minutos.</string>
+    <string name="psi_disp_salva">Faixa salva.</string>
+    <string name="psi_disp_excluida">Faixa excluída.</string>
+    <string name="psi_disp_excluir_titulo">Excluir esta faixa?</string>
+    <string name="psi_disp_excluir_texto">Sessões já agendadas nesse horário continuam valendo.</string>
+    <string name="psi_cd_editar_faixa">Editar faixa</string>
+    <string name="psi_cd_excluir_faixa">Excluir faixa</string>
+    <string-array name="psi_dias_semana">
+        <item>Segunda-feira</item>
+        <item>Terça-feira</item>
+        <item>Quarta-feira</item>
+        <item>Quinta-feira</item>
+        <item>Sexta-feira</item>
+        <item>Sábado</item>
+        <item>Domingo</item>
+    </string-array>
+
+</resources>
