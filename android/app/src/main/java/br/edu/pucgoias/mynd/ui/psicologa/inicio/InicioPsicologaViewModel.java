@@ -12,7 +12,7 @@ import java.time.LocalDate;
 import java.time.temporal.TemporalAdjusters;
 import java.util.List;
 
-import br.edu.pucgoias.mynd.data.remoto.dto.psicologa.SessaoDto;
+import br.edu.pucgoias.mynd.data.remoto.dto.SessaoResponse;
 import br.edu.pucgoias.mynd.data.repositorio.PsicologaRepository;
 import br.edu.pucgoias.mynd.data.repositorio.Retorno;
 import br.edu.pucgoias.mynd.ui.psicologa.Estado;
@@ -22,8 +22,8 @@ public class InicioPsicologaViewModel extends AndroidViewModel {
 
     private final PsicologaRepository repositorio;
     /** Sucesso com dados null = não há próxima sessão (API respondeu 204). */
-    private final MutableLiveData<Estado<SessaoDto>> proxima = new MutableLiveData<>();
-    private final MutableLiveData<Estado<List<SessaoDto>>> semana = new MutableLiveData<>();
+    private final MutableLiveData<Estado<SessaoResponse>> proxima = new MutableLiveData<>();
+    private final MutableLiveData<Estado<List<SessaoResponse>>> semana = new MutableLiveData<>();
 
     public InicioPsicologaViewModel(@NonNull Application application) {
         super(application);
@@ -31,19 +31,19 @@ public class InicioPsicologaViewModel extends AndroidViewModel {
         carregar();
     }
 
-    public LiveData<Estado<SessaoDto>> getProxima() {
+    public LiveData<Estado<SessaoResponse>> getProxima() {
         return proxima;
     }
 
-    public LiveData<Estado<List<SessaoDto>>> getSemana() {
+    public LiveData<Estado<List<SessaoResponse>>> getSemana() {
         return semana;
     }
 
     public void carregar() {
         proxima.setValue(Estado.carregando());
-        repositorio.proximaSessao(new Retorno<SessaoDto>() {
+        repositorio.proximaSessao(new Retorno<SessaoResponse>() {
             @Override
-            public void sucesso(SessaoDto dados) {
+            public void sucesso(SessaoResponse dados) {
                 proxima.setValue(Estado.sucesso(dados));
             }
 
@@ -58,9 +58,9 @@ public class InicioPsicologaViewModel extends AndroidViewModel {
         LocalDate domingo = segunda.plusDays(6);
         semana.setValue(Estado.carregando());
         repositorio.listarSessoes(null, segunda.toString(), domingo.toString(), "asc", null,
-                new Retorno<List<SessaoDto>>() {
+                new Retorno<List<SessaoResponse>>() {
                     @Override
-                    public void sucesso(List<SessaoDto> dados) {
+                    public void sucesso(List<SessaoResponse> dados) {
                         semana.setValue(Estado.sucesso(dados));
                     }
 

@@ -7,6 +7,7 @@ import androidx.annotation.NonNull;
 import java.util.List;
 
 import br.edu.pucgoias.mynd.R;
+import br.edu.pucgoias.mynd.domain.StatusSessao;
 import br.edu.pucgoias.mynd.data.remoto.ClienteApi;
 import br.edu.pucgoias.mynd.data.remoto.MyndApiPsicologa;
 import br.edu.pucgoias.mynd.data.remoto.dto.ErroResposta;
@@ -14,7 +15,7 @@ import br.edu.pucgoias.mynd.data.remoto.dto.psicologa.DisponibilidadeDto;
 import br.edu.pucgoias.mynd.data.remoto.dto.psicologa.EvolucaoDto;
 import br.edu.pucgoias.mynd.data.remoto.dto.psicologa.EvolucaoRequest;
 import br.edu.pucgoias.mynd.data.remoto.dto.psicologa.PacienteResumoDto;
-import br.edu.pucgoias.mynd.data.remoto.dto.psicologa.SessaoDto;
+import br.edu.pucgoias.mynd.data.remoto.dto.SessaoResponse;
 import br.edu.pucgoias.mynd.data.remoto.dto.psicologa.StatusRequest;
 import retrofit2.Call;
 import retrofit2.Callback;
@@ -55,18 +56,18 @@ public class PsicologaRepository {
     // ===== Sessões =====
 
     public void listarSessoes(String status, String de, String ate, String ordem, Long pacienteId,
-                              Retorno<List<SessaoDto>> retorno) {
+                              Retorno<List<SessaoResponse>> retorno) {
         executar(api.listarSessoes(status, de, ate, ordem, pacienteId), retorno);
     }
 
     /** Devolve null quando a API responde 204 (não há próxima sessão). */
-    public void proximaSessao(Retorno<SessaoDto> retorno) {
+    public void proximaSessao(Retorno<SessaoResponse> retorno) {
         executar(api.proximaSessao(), retorno);
     }
 
-    /** status = SessaoDto.REALIZADA ou SessaoDto.FALTA. */
-    public void marcarStatus(long sessaoId, String status, Retorno<SessaoDto> retorno) {
-        executar(api.alterarStatus(sessaoId, new StatusRequest(status)), retorno);
+    /** status = REALIZADA ou FALTA. */
+    public void marcarStatus(long sessaoId, StatusSessao status, Retorno<SessaoResponse> retorno) {
+        executar(api.alterarStatus(sessaoId, new StatusRequest(status.name())), retorno);
     }
 
     // ===== Pacientes e prontuário =====

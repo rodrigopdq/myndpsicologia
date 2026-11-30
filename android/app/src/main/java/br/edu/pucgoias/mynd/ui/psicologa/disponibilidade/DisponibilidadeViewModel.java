@@ -7,6 +7,7 @@ import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 
+import java.time.LocalTime;
 import java.util.List;
 
 import br.edu.pucgoias.mynd.R;
@@ -57,7 +58,7 @@ public class DisponibilidadeViewModel extends AndroidViewModel {
     }
 
     /** id == 0 cria uma faixa nova. */
-    public void salvar(long id, String diaSemana, String horaInicio, String horaFim) {
+    public void salvar(long id, String diaSemana, LocalTime horaInicio, LocalTime horaFim) {
         DisponibilidadeDto faixa = new DisponibilidadeDto(diaSemana, horaInicio, horaFim);
         repositorio.salvarDisponibilidade(id, faixa, new Retorno<DisponibilidadeDto>() {
             @Override

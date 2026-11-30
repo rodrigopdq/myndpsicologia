@@ -6,7 +6,7 @@ import br.edu.pucgoias.mynd.data.remoto.dto.psicologa.DisponibilidadeDto;
 import br.edu.pucgoias.mynd.data.remoto.dto.psicologa.EvolucaoDto;
 import br.edu.pucgoias.mynd.data.remoto.dto.psicologa.EvolucaoRequest;
 import br.edu.pucgoias.mynd.data.remoto.dto.psicologa.PacienteResumoDto;
-import br.edu.pucgoias.mynd.data.remoto.dto.psicologa.SessaoDto;
+import br.edu.pucgoias.mynd.data.remoto.dto.SessaoResponse;
 import br.edu.pucgoias.mynd.data.remoto.dto.psicologa.StatusRequest;
 import retrofit2.Call;
 import retrofit2.http.Body;
@@ -43,7 +43,7 @@ public interface MyndApiPsicologa {
 
     /** Todos os parâmetros são opcionais: null = sem filtro. de/ate no formato "2026-12-01". */
     @GET("sessoes")
-    Call<List<SessaoDto>> listarSessoes(@Query("status") String status,
+    Call<List<SessaoResponse>> listarSessoes(@Query("status") String status,
                                         @Query("de") String de,
                                         @Query("ate") String ate,
                                         @Query("ordem") String ordem,
@@ -51,10 +51,10 @@ public interface MyndApiPsicologa {
 
     /** 200 com a sessão, ou 204 (corpo null) quando não há próxima. */
     @GET("sessoes/proxima")
-    Call<SessaoDto> proximaSessao();
+    Call<SessaoResponse> proximaSessao();
 
     @PATCH("sessoes/{id}/status")
-    Call<SessaoDto> alterarStatus(@Path("id") long sessaoId, @Body StatusRequest corpo);
+    Call<SessaoResponse> alterarStatus(@Path("id") long sessaoId, @Body StatusRequest corpo);
 
     // ===== Pacientes e prontuário (US14, contrato 3.20 a 3.24) =====
 

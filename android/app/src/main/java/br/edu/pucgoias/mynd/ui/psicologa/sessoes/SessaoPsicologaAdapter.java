@@ -17,8 +17,9 @@ import java.time.format.TextStyle;
 import java.util.Objects;
 
 import br.edu.pucgoias.mynd.R;
+import br.edu.pucgoias.mynd.domain.StatusSessao;
 import br.edu.pucgoias.mynd.data.remoto.dto.psicologa.EvolucaoDto;
-import br.edu.pucgoias.mynd.data.remoto.dto.psicologa.SessaoDto;
+import br.edu.pucgoias.mynd.data.remoto.dto.SessaoResponse;
 import br.edu.pucgoias.mynd.databinding.ItemPsiSessaoBinding;
 import br.edu.pucgoias.mynd.ui.psicologa.Formatos;
 
@@ -29,13 +30,13 @@ import br.edu.pucgoias.mynd.ui.psicologa.Formatos;
 public class SessaoPsicologaAdapter extends ListAdapter<ItemSessao, SessaoPsicologaAdapter.SessaoViewHolder> {
 
     public interface Acoes {
-        /** status = SessaoDto.REALIZADA ou SessaoDto.FALTA. */
-        void marcar(SessaoDto sessao, String status);
+        /** status = REALIZADA ou FALTA. */
+        void marcar(SessaoResponse sessao, StatusSessao status);
 
         /** Toque no card (na aba Sessões abre o prontuário do paciente). */
-        void abrir(SessaoDto sessao);
+        void abrir(SessaoResponse sessao);
 
-        void registrarEvolucao(SessaoDto sessao);
+        void registrarEvolucao(SessaoResponse sessao);
 
         void editarEvolucao(EvolucaoDto evolucao);
 
@@ -62,10 +63,10 @@ public class SessaoPsicologaAdapter extends ListAdapter<ItemSessao, SessaoPsicol
     @Override
     public void onBindViewHolder(@NonNull SessaoViewHolder holder, int position) {
         ItemSessao item = getItem(position);
-        SessaoDto sessao = item.sessao;
+        SessaoResponse sessao = item.sessao;
         ItemPsiSessaoBinding b = holder.binding;
         Context contexto = b.getRoot().getContext();
-        OffsetDateTime inicio = sessao.getInicio();
+        OffsetDateTime inicio = sessao.inicio;
 
         String mes = inicio.getMonth().getDisplayName(TextStyle.SHORT, Formatos.PORTUGUES);
         String diaSemana = inicio.getDayOfWeek().getDisplayName(TextStyle.SHORT, Formatos.PORTUGUES);
@@ -73,10 +74,10 @@ public class SessaoPsicologaAdapter extends ListAdapter<ItemSessao, SessaoPsicol
         b.textDia.setText(String.format(Formatos.PORTUGUES, "%02d", inicio.getDayOfMonth()));
         b.textDiaSemana.setText(Formatos.capitalizar(diaSemana.replace(".", "")));
         b.textTitulo.setText(modoProntuario
-                ? contexto.getString(R.string.psi_sessao_do_dia, Formatos.data(inicio.toLocalDate().toString()))
+                ? contexto.getString(R.string.psi_sessao_do_dia, Formatos.data(inicio.toLocalDate()))
                 : sessao.paciente.nome);
         b.textHorario.setText(contexto.getString(R.string.sessoes_horario_formato,
-                Formatos.hora(inicio), Formatos.hora(sessao.getFim())));
+                Formatos.hora(inicio), Formatos.hora(sessao.fim)));
         pintarStatus(b, contexto, sessao.status);
 
         // Card clicável só na aba Sessões (leva ao prontuário).
@@ -109,7 +110,7 @@ public class SessaoPsicologaAdapter extends ListAdapter<ItemSessao, SessaoPsicol
     }
 
     private void preencherAcoes(ItemPsiSessaoBinding b, ItemSessao item) {
-        boolean presenca = item.sessao.podeMarcarPresenca();
+        boolean presenca = item.podeMarcarPresenca();
         boolean evolucao = modoProntuario && item.podeRegistrarEvolucao();
 
         b.painelAcoes.setVisibility(presenca || evolucao ? View.VISIBLE : View.GONE);
@@ -117,33 +118,33 @@ public class SessaoPsicologaAdapter extends ListAdapter<ItemSessao, SessaoPsicol
         b.botaoRealizada.setVisibility(presenca ? View.VISIBLE : View.GONE);
         b.botaoRegistrarEvolucao.setVisibility(evolucao ? View.VISIBLE : View.GONE);
 
-        b.botaoFalta.setOnClickListener(v -> acoes.marcar(item.sessao, SessaoDto.FALTA));
-        b.botaoRealizada.setOnClickListener(v -> acoes.marcar(item.sessao, SessaoDto.REALIZADA));
+        b.botaoFalta.setOnClickListener(v -> acoes.marcar(item.sessao, StatusSessao.FALTA));
+        b.botaoRealizada.setOnClickListener(v -> acoes.marcar(item.sessao, StatusSessao.REALIZADA));
         b.botaoRegistrarEvolucao.setOnClickListener(v -> acoes.registrarEvolucao(item.sessao));
     }
 
     /** Mesmas cores da tela de sessões do paciente. */
-    private static void pintarStatus(ItemPsiSessaoBinding b, Context contexto, String status) {
+    private static void pintarStatus(ItemPsiSessaoBinding b, Context contexto, StatusSessao status) {
         int texto;
         int corFundo;
         int corTexto;
         switch (status) {
-            case "AGENDADA":
+            case AGENDADA:
                 texto = R.string.status_agendada;
                 corFundo = R.color.sage_100;
                 corTexto = R.color.sage_700;
                 break;
-            case "REALIZADA":
+            case REALIZADA:
                 texto = R.string.status_realizada;
                 corFundo = R.color.sage_50;
                 corTexto = R.color.muted;
                 break;
-            case "CANCELADA":
+            case CANCELADA:
                 texto = R.string.status_cancelada;
                 corFundo = R.color.blush;
                 corTexto = R.color.terracotta_dark;
                 break;
-            case "CANCELAMENTO_TARDIO":
+            case CANCELAMENTO_TARDIO:
                 texto = R.string.status_cancelamento_tardio;
                 corFundo = R.color.blush;
                 corTexto = R.color.terracotta_dark;
@@ -180,7 +181,7 @@ public class SessaoPsicologaAdapter extends ListAdapter<ItemSessao, SessaoPsicol
                     : b.evolucao != null && a.evolucao.id == b.evolucao.id
                     && Objects.equals(a.evolucao.atualizadaEm, b.evolucao.atualizadaEm)
                     && a.evolucao.podeExcluir == b.evolucao.podeExcluir;
-            return Objects.equals(a.sessao.status, b.sessao.status) && mesmaEvolucao;
+            return a.sessao.status == b.sessao.status && mesmaEvolucao;
         }
     };
 }

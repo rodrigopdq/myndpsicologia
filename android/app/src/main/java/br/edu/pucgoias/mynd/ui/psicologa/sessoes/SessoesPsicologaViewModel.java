@@ -11,7 +11,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 import br.edu.pucgoias.mynd.R;
-import br.edu.pucgoias.mynd.data.remoto.dto.psicologa.SessaoDto;
+import br.edu.pucgoias.mynd.domain.StatusSessao;
+import br.edu.pucgoias.mynd.data.remoto.dto.SessaoResponse;
 import br.edu.pucgoias.mynd.data.repositorio.PsicologaRepository;
 import br.edu.pucgoias.mynd.data.repositorio.Retorno;
 import br.edu.pucgoias.mynd.ui.psicologa.Estado;
@@ -25,7 +26,7 @@ public class SessoesPsicologaViewModel extends AndroidViewModel {
     private final MutableLiveData<Evento<String>> mensagem = new MutableLiveData<>();
 
     /** null = todas. */
-    private String statusFiltro = SessaoDto.AGENDADA;
+    private StatusSessao statusFiltro = StatusSessao.AGENDADA;
 
     public SessoesPsicologaViewModel(@NonNull Application application) {
         super(application);
@@ -41,7 +42,7 @@ public class SessoesPsicologaViewModel extends AndroidViewModel {
         return mensagem;
     }
 
-    public void filtrar(String status) {
+    public void filtrar(StatusSessao status) {
         statusFiltro = status;
         carregar();
     }
@@ -49,12 +50,13 @@ public class SessoesPsicologaViewModel extends AndroidViewModel {
     public void carregar() {
         sessoes.setValue(Estado.carregando());
         // Agendadas: da mais antiga para a mais nova (as que já começaram e faltam marcar vêm primeiro).
-        String ordem = SessaoDto.AGENDADA.equals(statusFiltro) ? "asc" : "desc";
-        repositorio.listarSessoes(statusFiltro, null, null, ordem, null, new Retorno<List<SessaoDto>>() {
+        String ordem = statusFiltro == StatusSessao.AGENDADA ? "asc" : "desc";
+        String status = statusFiltro == null ? null : statusFiltro.name();
+        repositorio.listarSessoes(status, null, null, ordem, null, new Retorno<List<SessaoResponse>>() {
             @Override
-            public void sucesso(List<SessaoDto> dados) {
+            public void sucesso(List<SessaoResponse> dados) {
                 List<ItemSessao> itens = new ArrayList<>();
-                for (SessaoDto s : dados) {
+                for (SessaoResponse s : dados) {
                     itens.add(new ItemSessao(s, null));
                 }
                 sessoes.setValue(Estado.sucesso(itens));
@@ -67,12 +69,12 @@ public class SessoesPsicologaViewModel extends AndroidViewModel {
         });
     }
 
-    public void marcar(long sessaoId, String status) {
-        repositorio.marcarStatus(sessaoId, status, new Retorno<SessaoDto>() {
+    public void marcar(long sessaoId, StatusSessao status) {
+        repositorio.marcarStatus(sessaoId, status, new Retorno<SessaoResponse>() {
             @Override
-            public void sucesso(SessaoDto dados) {
+            public void sucesso(SessaoResponse dados) {
                 mensagem.setValue(new Evento<>(getApplication().getString(
-                        SessaoDto.REALIZADA.equals(status) ? R.string.psi_marcada_realizada
+                        StatusSessao.REALIZADA.equals(status) ? R.string.psi_marcada_realizada
                                 : R.string.psi_marcada_falta)));
                 carregar();
             }

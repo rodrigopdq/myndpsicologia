@@ -99,8 +99,8 @@ public class DisponibilidadeFragment extends Fragment implements Disponibilidade
                 android.R.layout.simple_list_item_1, dias));
         if (faixa != null) {
             form.campoDia.setText(DiasDaSemana.nome(requireContext(), faixa.diaSemana), false);
-            form.inputInicio.setText(faixa.horaInicio);
-            form.inputFim.setText(faixa.horaFim);
+            form.inputInicio.setText(faixa.horaInicio.toString());
+            form.inputFim.setText(faixa.horaFim.toString());
         }
         form.inputInicio.setOnClickListener(v -> escolherHora(form.inputInicio, R.string.psi_disp_inicio));
         form.inputFim.setOnClickListener(v -> escolherHora(form.inputFim, R.string.psi_disp_fim));
@@ -118,7 +118,8 @@ public class DisponibilidadeFragment extends Fragment implements Disponibilidade
             String inicio = texto(form.inputInicio);
             String fim = texto(form.inputFim);
             if (validar(form, posicaoDia, inicio, fim)) {
-                viewModel.salvar(faixa == null ? 0 : faixa.id, DiasDaSemana.CODIGOS[posicaoDia], inicio, fim);
+                viewModel.salvar(faixa == null ? 0 : faixa.id, DiasDaSemana.CODIGOS[posicaoDia],
+                        LocalTime.parse(inicio), LocalTime.parse(fim));
                 dialogo.dismiss();
             }
         });

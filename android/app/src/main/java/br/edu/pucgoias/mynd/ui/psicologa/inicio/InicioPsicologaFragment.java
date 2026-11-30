@@ -12,8 +12,9 @@ import androidx.lifecycle.ViewModelProvider;
 import java.util.List;
 
 import br.edu.pucgoias.mynd.R;
+import br.edu.pucgoias.mynd.domain.StatusSessao;
 import br.edu.pucgoias.mynd.data.local.UsuarioLogado;
-import br.edu.pucgoias.mynd.data.remoto.dto.psicologa.SessaoDto;
+import br.edu.pucgoias.mynd.data.remoto.dto.SessaoResponse;
 import br.edu.pucgoias.mynd.databinding.FragmentPsiInicioBinding;
 import br.edu.pucgoias.mynd.ui.auth.LoginActivity;
 import br.edu.pucgoias.mynd.ui.psicologa.Estado;
@@ -50,7 +51,7 @@ public class InicioPsicologaFragment extends Fragment {
         binding = null;
     }
 
-    private void mostrarProxima(Estado<SessaoDto> estado) {
+    private void mostrarProxima(Estado<SessaoResponse> estado) {
         if (estado.tipo == Estado.Tipo.CARREGANDO) {
             binding.textProximaPaciente.setText(R.string.psi_carregando);
             binding.textProximaQuando.setText(null);
@@ -61,14 +62,14 @@ public class InicioPsicologaFragment extends Fragment {
             binding.textProximaPaciente.setText(R.string.psi_inicio_sem_proxima);
             binding.textProximaQuando.setText(null);
         } else {
-            SessaoDto s = estado.dados;
+            SessaoResponse s = estado.dados;
             binding.textProximaPaciente.setText(s.paciente.nome);
-            binding.textProximaQuando.setText(Formatos.capitalizar(Formatos.diaEHora(s.getInicio())));
+            binding.textProximaQuando.setText(Formatos.capitalizar(Formatos.diaEHora(s.inicio)));
         }
     }
 
     /** Resumo da semana (visão consolidada, R9). */
-    private void mostrarSemana(Estado<List<SessaoDto>> estado) {
+    private void mostrarSemana(Estado<List<SessaoResponse>> estado) {
         if (estado.tipo != Estado.Tipo.SUCESSO) {
             binding.textSemanaAgendadas.setText("–");
             binding.textSemanaRealizadas.setText("–");
@@ -78,12 +79,12 @@ public class InicioPsicologaFragment extends Fragment {
         int agendadas = 0;
         int realizadas = 0;
         int faltas = 0;
-        for (SessaoDto s : estado.dados) {
-            if (SessaoDto.AGENDADA.equals(s.status)) {
+        for (SessaoResponse s : estado.dados) {
+            if (StatusSessao.AGENDADA.equals(s.status)) {
                 agendadas++;
-            } else if (SessaoDto.REALIZADA.equals(s.status)) {
+            } else if (StatusSessao.REALIZADA.equals(s.status)) {
                 realizadas++;
-            } else if (SessaoDto.FALTA.equals(s.status)) {
+            } else if (StatusSessao.FALTA.equals(s.status)) {
                 faltas++;
             }
         }

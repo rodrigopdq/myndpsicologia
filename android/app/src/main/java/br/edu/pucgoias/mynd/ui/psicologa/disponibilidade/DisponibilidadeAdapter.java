@@ -41,7 +41,7 @@ public class DisponibilidadeAdapter extends ListAdapter<DisponibilidadeDto, Disp
         ItemPsiDisponibilidadeBinding b = holder.binding;
         b.textDia.setText(DiasDaSemana.nome(b.getRoot().getContext(), faixa.diaSemana));
         b.textHorario.setText(b.getRoot().getContext().getString(
-                R.string.sessoes_horario_formato, faixa.horaInicio, faixa.horaFim));
+                R.string.sessoes_horario_formato, faixa.horaInicio.toString(), faixa.horaFim.toString()));
         b.botaoEditar.setOnClickListener(v -> acoes.editar(faixa));
         b.botaoExcluir.setOnClickListener(v -> acoes.excluir(faixa));
     }

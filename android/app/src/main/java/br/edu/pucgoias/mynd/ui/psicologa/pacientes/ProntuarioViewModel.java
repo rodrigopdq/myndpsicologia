@@ -13,9 +13,10 @@ import java.util.List;
 import java.util.Map;
 
 import br.edu.pucgoias.mynd.R;
+import br.edu.pucgoias.mynd.domain.StatusSessao;
 import br.edu.pucgoias.mynd.data.remoto.dto.psicologa.EvolucaoDto;
 import br.edu.pucgoias.mynd.data.remoto.dto.psicologa.EvolucaoRequest;
-import br.edu.pucgoias.mynd.data.remoto.dto.psicologa.SessaoDto;
+import br.edu.pucgoias.mynd.data.remoto.dto.SessaoResponse;
 import br.edu.pucgoias.mynd.data.repositorio.PsicologaRepository;
 import br.edu.pucgoias.mynd.data.repositorio.Retorno;
 import br.edu.pucgoias.mynd.ui.psicologa.Estado;
@@ -58,9 +59,9 @@ public class ProntuarioViewModel extends AndroidViewModel {
 
     public void carregar() {
         itens.setValue(Estado.carregando());
-        repositorio.listarSessoes(null, null, null, "desc", pacienteId, new Retorno<List<SessaoDto>>() {
+        repositorio.listarSessoes(null, null, null, "desc", pacienteId, new Retorno<List<SessaoResponse>>() {
             @Override
-            public void sucesso(List<SessaoDto> sessoes) {
+            public void sucesso(List<SessaoResponse> sessoes) {
                 carregarEvolucoes(sessoes);
             }
 
@@ -71,7 +72,7 @@ public class ProntuarioViewModel extends AndroidViewModel {
         });
     }
 
-    private void carregarEvolucoes(List<SessaoDto> sessoes) {
+    private void carregarEvolucoes(List<SessaoResponse> sessoes) {
         repositorio.listarEvolucoes(pacienteId, new Retorno<List<EvolucaoDto>>() {
             @Override
             public void sucesso(List<EvolucaoDto> evolucoes) {
@@ -80,7 +81,7 @@ public class ProntuarioViewModel extends AndroidViewModel {
                     porSessao.put(e.sessaoId, e);
                 }
                 List<ItemSessao> lista = new ArrayList<>();
-                for (SessaoDto s : sessoes) {
+                for (SessaoResponse s : sessoes) {
                     lista.add(new ItemSessao(s, porSessao.get(s.id)));
                 }
                 itens.setValue(Estado.sucesso(lista));
@@ -93,9 +94,9 @@ public class ProntuarioViewModel extends AndroidViewModel {
         });
     }
 
-    public void marcar(long sessaoId, String status) {
+    public void marcar(long sessaoId, StatusSessao status) {
         repositorio.marcarStatus(sessaoId, status, recarregarAvisando(
-                SessaoDto.REALIZADA.equals(status) ? R.string.psi_marcada_realizada : R.string.psi_marcada_falta));
+                StatusSessao.REALIZADA.equals(status) ? R.string.psi_marcada_realizada : R.string.psi_marcada_falta));
     }
 
     /** evolucaoId == 0: registra nova evolução na sessão; senão, altera a existente. */

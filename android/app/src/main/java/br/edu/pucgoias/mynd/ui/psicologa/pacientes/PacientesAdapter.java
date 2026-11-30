@@ -10,7 +10,6 @@ import androidx.recyclerview.widget.DiffUtil;
 import androidx.recyclerview.widget.ListAdapter;
 import androidx.recyclerview.widget.RecyclerView;
 
-import java.time.OffsetDateTime;
 import java.util.Objects;
 import java.util.function.Consumer;
 
@@ -54,7 +53,7 @@ public class PacientesAdapter extends ListAdapter<PacienteResumoDto, PacientesAd
         if (paciente.proximaSessao != null) {
             b.textProxima.setVisibility(View.VISIBLE);
             b.textProxima.setText(contexto.getString(R.string.psi_pacientes_proxima,
-                    Formatos.diaEHora(OffsetDateTime.parse(paciente.proximaSessao))));
+                    Formatos.diaEHora(paciente.proximaSessao)));
         } else {
             b.textProxima.setVisibility(View.GONE);
         }

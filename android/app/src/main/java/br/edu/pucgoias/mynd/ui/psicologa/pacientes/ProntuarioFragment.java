@@ -17,8 +17,10 @@ import com.google.android.material.snackbar.Snackbar;
 
 import br.edu.pucgoias.mynd.R;
 import br.edu.pucgoias.mynd.data.remoto.dto.psicologa.EvolucaoDto;
-import br.edu.pucgoias.mynd.data.remoto.dto.psicologa.SessaoDto;
+import br.edu.pucgoias.mynd.data.remoto.dto.SessaoResponse;
+import br.edu.pucgoias.mynd.domain.StatusSessao;
 import br.edu.pucgoias.mynd.databinding.DialogPsiEvolucaoBinding;
+import br.edu.pucgoias.mynd.domain.StatusSessao;
 import br.edu.pucgoias.mynd.databinding.FragmentPsiProntuarioBinding;
 import br.edu.pucgoias.mynd.ui.psicologa.TelaDeLista;
 import br.edu.pucgoias.mynd.ui.psicologa.sessoes.SessaoPsicologaAdapter;
@@ -84,17 +86,17 @@ public class ProntuarioFragment extends Fragment implements SessaoPsicologaAdapt
     // ===== Ações dos cards =====
 
     @Override
-    public void marcar(SessaoDto sessao, String status) {
+    public void marcar(SessaoResponse sessao, StatusSessao status) {
         viewModel.marcar(sessao.id, status);
     }
 
     @Override
-    public void abrir(SessaoDto sessao) {
+    public void abrir(SessaoResponse sessao) {
         // Já estamos no prontuário.
     }
 
     @Override
-    public void registrarEvolucao(SessaoDto sessao) {
+    public void registrarEvolucao(SessaoResponse sessao) {
         abrirFormulario(sessao.id, null);
     }
 

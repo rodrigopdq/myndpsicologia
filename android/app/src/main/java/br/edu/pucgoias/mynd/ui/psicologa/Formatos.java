@@ -21,9 +21,9 @@ public final class Formatos {
         return HORA.format(dataHora);
     }
 
-    /** "27/11/2026". Aceita "2026-11-27"; devolve null se vier null. */
-    public static String data(String isoData) {
-        return isoData == null ? null : DATA_CURTA.format(LocalDate.parse(isoData));
+    /** "27/11/2026". */
+    public static String data(LocalDate data) {
+        return DATA_CURTA.format(data);
     }
 
     /** "sex, 04/12 às 15:30" (sem o ponto que o Java põe na abreviação: "sex."). */

@@ -13,8 +13,9 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import com.google.android.material.snackbar.Snackbar;
 
 import br.edu.pucgoias.mynd.R;
+import br.edu.pucgoias.mynd.domain.StatusSessao;
 import br.edu.pucgoias.mynd.data.remoto.dto.psicologa.EvolucaoDto;
-import br.edu.pucgoias.mynd.data.remoto.dto.psicologa.SessaoDto;
+import br.edu.pucgoias.mynd.data.remoto.dto.SessaoResponse;
 import br.edu.pucgoias.mynd.databinding.FragmentPsiSessoesBinding;
 import br.edu.pucgoias.mynd.ui.psicologa.TelaDeLista;
 import br.edu.pucgoias.mynd.ui.psicologa.pacientes.ProntuarioFragment;
@@ -43,13 +44,13 @@ public class SessoesPsicologaFragment extends Fragment implements SessaoPsicolog
         binding.grupoFiltros.setOnCheckedStateChangeListener((grupo, ids) -> {
             int id = ids.get(0);
             if (id == R.id.chipRealizadas) {
-                viewModel.filtrar(SessaoDto.REALIZADA);
+                viewModel.filtrar(StatusSessao.REALIZADA);
             } else if (id == R.id.chipFaltas) {
-                viewModel.filtrar(SessaoDto.FALTA);
+                viewModel.filtrar(StatusSessao.FALTA);
             } else if (id == R.id.chipTodas) {
                 viewModel.filtrar(null);
             } else {
-                viewModel.filtrar(SessaoDto.AGENDADA);
+                viewModel.filtrar(StatusSessao.AGENDADA);
             }
         });
 
@@ -73,19 +74,19 @@ public class SessoesPsicologaFragment extends Fragment implements SessaoPsicolog
     }
 
     @Override
-    public void marcar(SessaoDto sessao, String status) {
+    public void marcar(SessaoResponse sessao, StatusSessao status) {
         viewModel.marcar(sessao.id, status);
     }
 
     @Override
-    public void abrir(SessaoDto sessao) {
+    public void abrir(SessaoResponse sessao) {
         NavHostFragment.findNavController(this).navigate(R.id.prontuarioFragment,
                 ProntuarioFragment.argumentos(sessao.paciente.id, sessao.paciente.nome));
     }
 
     // No modo lista estas ações não aparecem (ficam no prontuário).
     @Override
-    public void registrarEvolucao(SessaoDto sessao) {
+    public void registrarEvolucao(SessaoResponse sessao) {
         abrir(sessao);
     }
 
