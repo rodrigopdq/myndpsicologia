@@ -25,6 +25,7 @@ import br.edu.pucgoias.mynd.data.repositorio.Retorno;
 import br.edu.pucgoias.mynd.databinding.FragmentSessoesBinding;
 import br.edu.pucgoias.mynd.domain.Sessao;
 import br.edu.pucgoias.mynd.domain.StatusSessao;
+import br.edu.pucgoias.mynd.lembrete.Lembretes;
 
 public class SessoesFragment extends Fragment {
 
@@ -75,6 +76,7 @@ public class SessoesFragment extends Fragment {
                 }
                 mostrarCarregando(false);
                 todasAsSessoes = sessoes;
+                Lembretes.sincronizar(requireContext(), sessoes);
                 atualizarLista();
             }
 
@@ -130,6 +132,7 @@ public class SessoesFragment extends Fragment {
                 if (binding == null) {
                     return;
                 }
+                Lembretes.cancelar(requireContext(), sessao.getId());
                 // Quem decide se foi tardio é a API; a mensagem segue o que ela respondeu.
                 Snackbar.make(binding.getRoot(), tardio
                         ? R.string.sessoes_cancelada_tardio

@@ -25,6 +25,7 @@ import br.edu.pucgoias.mynd.data.repositorio.PacienteRepository;
 import br.edu.pucgoias.mynd.data.repositorio.Retorno;
 import br.edu.pucgoias.mynd.databinding.FragmentHomeBinding;
 import br.edu.pucgoias.mynd.domain.Sessao;
+import br.edu.pucgoias.mynd.lembrete.Lembretes;
 import br.edu.pucgoias.mynd.ui.auth.LoginActivity;
 
 public class HomeFragment extends Fragment {
@@ -146,6 +147,7 @@ public class HomeFragment extends Fragment {
 
     /** D07: mesmo comportamento do Início da psicóloga. */
     private void sair() {
+        Lembretes.cancelarTodos(requireContext());
         new UsuarioLogado(requireContext()).sair();
         Intent intent = new Intent(requireContext(), LoginActivity.class);
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);

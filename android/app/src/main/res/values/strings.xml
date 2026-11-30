@@ -147,4 +147,14 @@
     <string name="exemplo_psicologa_crp">Psicologia clínica · CRP 09/123456</string>
     <string name="exemplo_psicologa_abordagem">Terapia cognitivo-comportamental</string>
     <string name="exemplo_horario">15:30 – 16:20</string>
+
+
+    <!-- Lembrete de sessão (R8) -->
+    <string name="lembrete_canal_nome">Lembretes de sessão</string>
+    <string name="lembrete_permissao_negada">Sem permissão de notificação, você não receberá o lembrete 1 hora antes das sessões. Dá para ativar depois nas configurações do celular.</string>
+    <string name="lembrete_canal_descricao">Aviso 1 hora antes de cada sessão agendada.</string>
+    <string name="lembrete_titulo">Sua sessão começa em 1 hora</string>
+    <string name="lembrete_texto">Sessão com %1$s às %2$s. Separe um lugar tranquilo.</string>
+    <string name="lembrete_texto_publico">Você tem um lembrete do MYND.</string>
+
 </resources>

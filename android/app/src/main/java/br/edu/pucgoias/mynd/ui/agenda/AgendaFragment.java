@@ -36,6 +36,7 @@ import br.edu.pucgoias.mynd.databinding.FragmentAgendaBinding;
 import br.edu.pucgoias.mynd.databinding.ItemDiaBinding;
 import br.edu.pucgoias.mynd.databinding.ItemHorarioBinding;
 import br.edu.pucgoias.mynd.domain.Sessao;
+import br.edu.pucgoias.mynd.lembrete.Lembretes;
 
 public class AgendaFragment extends Fragment {
 
@@ -173,6 +174,7 @@ public class AgendaFragment extends Fragment {
                     return;
                 }
                 enviando = false;
+                Lembretes.agendar(requireContext(), sessao);
                 Snackbar.make(binding.getRoot(), getString(R.string.agenda_sessao_agendada,
                         FORMATO_DIA_MES.format(dia), FORMATO_HORA.format(hora)), Snackbar.LENGTH_LONG).show();
                 carregarHorariosDaSemana(); // o horário agendado sai da lista
