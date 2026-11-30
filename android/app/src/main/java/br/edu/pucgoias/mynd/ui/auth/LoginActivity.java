@@ -30,6 +30,9 @@ import retrofit2.Response;
 
 public class LoginActivity extends AppCompatActivity {
 
+    /** Enviado pelo ClienteApi quando a API responde 401 com o token vencido. */
+    public static final String EXTRA_SESSAO_EXPIRADA = "sessao_expirada";
+
     private static final int TAMANHO_MINIMO_SENHA = 8;
     private static final int HTTP_NAO_AUTENTICADO = 401;
 
@@ -53,6 +56,10 @@ public class LoginActivity extends AppCompatActivity {
         setContentView(binding.getRoot());
         ajustarMargensDoSistema();
         configurarCliques();
+
+        if (getIntent().getBooleanExtra(EXTRA_SESSAO_EXPIRADA, false)) {
+            mostrarMensagem(getString(R.string.aviso_sessao_expirada));
+        }
     }
 
     private void ajustarMargensDoSistema() {

@@ -1,14 +1,20 @@
 package br.edu.pucgoias.mynd.data.remoto;
 
 import android.content.Context;
+import android.content.Intent;
 
 import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
 
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.time.OffsetDateTime;
 import java.util.concurrent.TimeUnit;
 
 import br.edu.pucgoias.mynd.BuildConfig;
 import br.edu.pucgoias.mynd.data.local.UsuarioLogado;
 import br.edu.pucgoias.mynd.data.remoto.dto.ErroResposta;
+import br.edu.pucgoias.mynd.ui.auth.LoginActivity;
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
 import okhttp3.ResponseBody;
@@ -18,28 +24,45 @@ import retrofit2.Retrofit;
 import retrofit2.converter.gson.GsonConverterFactory;
 
 /**
- * Cria um único Retrofit para o app inteiro (singleton) e coloca o token em todas as chamadas.
+ * Cria um único Retrofit para o app inteiro (singleton), coloca o token em todas as chamadas
+ * e devolve o usuário ao login quando o token vence (401).
  */
 public final class ClienteApi {
 
     /** O Render dorme após 15 min sem uso; a primeira chamada pode levar ~50 s. */
     private static final long TIMEOUT_SEGUNDOS = 90;
+    private static final int HTTP_NAO_AUTENTICADO = 401;
 
+    /** Datas do contrato viajam como texto ISO; estes adaptadores convertem nos dois sentidos. */
+    private static final Gson GSON = new GsonBuilder()
+            .registerTypeAdapter(OffsetDateTime.class, new AdaptadorDeTexto<>(OffsetDateTime::parse))
+            .registerTypeAdapter(LocalDate.class, new AdaptadorDeTexto<>(LocalDate::parse))
+            .registerTypeAdapter(LocalTime.class, new AdaptadorDeTexto<>(LocalTime::parse))
+            .create();
+
+    private static Retrofit retrofit;
     private static MyndApi api;
-    private static final Gson GSON = new Gson();
 
     private ClienteApi() {
     }
 
-    /** Devolve a mesma instância sempre; cria na primeira vez. */
+    /** Rotas do paciente e de autenticação. */
     public static synchronized MyndApi get(Context context) {
         if (api == null) {
-            UsuarioLogado usuarioLogado = new UsuarioLogado(context);
+            api = retrofit(context).create(MyndApi.class);
+        }
+        return api;
+    }
+
+    /** Monta o Retrofit uma vez; outras interfaces de rotas podem reaproveitá-lo. */
+    static synchronized Retrofit retrofit(Context context) {
+        if (retrofit == null) {
+            Context app = context.getApplicationContext();
+            UsuarioLogado usuarioLogado = new UsuarioLogado(app);
 
             OkHttpClient.Builder http = new OkHttpClient.Builder()
                     .connectTimeout(TIMEOUT_SEGUNDOS, TimeUnit.SECONDS)
                     .readTimeout(TIMEOUT_SEGUNDOS, TimeUnit.SECONDS)
-                    // Antes de cada chamada: se houver token, coloca no cabeçalho.
                     .addInterceptor(chain -> {
                         Request original = chain.request();
                         String token = usuarioLogado.getToken();
@@ -49,7 +72,14 @@ public final class ClienteApi {
                         Request comToken = original.newBuilder()
                                 .header("Authorization", "Bearer " + token)
                                 .build();
-                        return chain.proceed(comToken);
+                        okhttp3.Response resposta = chain.proceed(comToken);
+
+                        // Token vencido ou inválido: limpa o login e volta para a tela de entrada.
+                        if (resposta.code() == HTTP_NAO_AUTENTICADO && !ehRotaDeAutenticacao(original)) {
+                            usuarioLogado.sair();
+                            voltarParaLogin(app);
+                        }
+                        return resposta;
                     });
 
             if (BuildConfig.DEBUG) {
@@ -59,14 +89,25 @@ public final class ClienteApi {
                 http.addInterceptor(log);
             }
 
-            api = new Retrofit.Builder()
+            retrofit = new Retrofit.Builder()
                     .baseUrl(BuildConfig.API_BASE_URL)
                     .client(http.build())
                     .addConverterFactory(GsonConverterFactory.create(GSON))
-                    .build()
-                    .create(MyndApi.class);
+                    .build();
         }
-        return api;
+        return retrofit;
+    }
+
+    /** No login e no cadastro, 401 significa "senha errada" e a própria tela trata. */
+    private static boolean ehRotaDeAutenticacao(Request requisicao) {
+        return requisicao.url().encodedPath().startsWith("/auth/");
+    }
+
+    private static void voltarParaLogin(Context app) {
+        Intent intent = new Intent(app, LoginActivity.class);
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        intent.putExtra(LoginActivity.EXTRA_SESSAO_EXPIRADA, true);
+        app.startActivity(intent);
     }
 
     /**
@@ -80,7 +121,6 @@ public final class ClienteApi {
             }
             return GSON.fromJson(corpo.charStream(), ErroResposta.class);
         } catch (RuntimeException e) {
-            // JSON fora do formato esperado: a tela mostra uma mensagem genérica.
             return null;
         }
     }
