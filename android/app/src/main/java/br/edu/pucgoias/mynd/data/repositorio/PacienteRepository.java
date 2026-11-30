@@ -45,6 +45,11 @@ public class PacienteRepository {
         executar(api.listarSessoes(), PacienteRepository::paraDominio, retorno);
     }
 
+    /** Devolve null quando a API responde 204 (não há próxima sessão). */
+    public void proximaSessao(Retorno<Sessao> retorno) {
+        executar(api.proximaSessao(), SessaoResponse::paraDominio, retorno);
+    }
+
     /** RN01 é conferida de novo pela API; se o horário acabou de ser ocupado, vem a mensagem dela. */
     public void agendar(long psicologaId, OffsetDateTime inicio, Retorno<Sessao> retorno) {
         executar(api.agendar(new SessaoRequest(psicologaId, inicio)), SessaoResponse::paraDominio, retorno);
@@ -70,17 +75,19 @@ public class PacienteRepository {
 
     /**
      * Faz a chamada em segundo plano e devolve o resultado na thread principal.
+     * Resposta de sucesso sem corpo (204) chega como null.
      * @param converter transforma o que a API devolve no que a tela usa
      */
     private <A, T> void executar(Call<A> chamada, Function<A, T> converter, Retorno<T> retorno) {
         chamada.enqueue(new Callback<>() {
             @Override
             public void onResponse(@NonNull Call<A> call, @NonNull Response<A> resposta) {
-                if (resposta.isSuccessful() && resposta.body() != null) {
-                    retorno.sucesso(converter.apply(resposta.body()));
-                } else {
+                if (!resposta.isSuccessful()) {
                     retorno.erro(mensagemDoErro(resposta));
+                    return;
                 }
+                A corpo = resposta.body();
+                retorno.sucesso(corpo == null ? null : converter.apply(corpo));
             }
 
             @Override

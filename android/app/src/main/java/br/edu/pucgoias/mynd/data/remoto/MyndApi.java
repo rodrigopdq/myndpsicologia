@@ -52,6 +52,10 @@ public interface MyndApi {
     @GET("sessoes")
     Call<List<SessaoResponse>> listarSessoes();
 
+    /** Contrato 3.14. 200 com a sessão, ou 204 sem corpo quando não há próxima. */
+    @GET("sessoes/proxima")
+    Call<SessaoResponse> proximaSessao();
+
     /** Contrato 3.12. 201 com a sessão; 409/422 quando o horário já não pode ser usado (RN01). */
     @POST("sessoes")
     Call<SessaoResponse> agendar(@Body SessaoRequest corpo);

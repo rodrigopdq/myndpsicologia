@@ -40,6 +40,7 @@ public class SessaoResponse {
      * A API já manda o horário de Brasília (-03:00), então basta tirar o fuso.
      */
     public Sessao paraDominio() {
-        return new Sessao(id, inicio.toLocalDateTime(), fim.toLocalDateTime(), psicologa.nome, status);
+        return new Sessao(id, inicio.toLocalDateTime(), fim.toLocalDateTime(),
+                psicologa.nome, psicologa.crp, status);
     }
 }
