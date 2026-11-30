@@ -42,7 +42,7 @@
     <string name="erro_sem_conexao">Não foi possível falar com o servidor. Verifique a internet e tente de novo.</string>
     <string name="erro_inesperado">Algo deu errado. Tente novamente.</string>
     <string name="aviso_servidor_acordando">Conectando… a primeira vez do dia pode levar até 1 minuto.</string>
-    <string name="aviso_area_psicologa">A área da psicóloga chega na próxima versão do app.</string>
+    <string name="acao_tentar_de_novo">Tentar de novo</string>
     <string name="aviso_sessao_expirada">Sua sessão expirou. Entre de novo para continuar.</string>
 
     <!-- Tela Início -->
@@ -66,6 +66,7 @@
 
     <!-- Tela Agenda -->
     <string name="agenda_subtitulo">Selecione o melhor momento para você.</string>
+    <string name="agenda_com_quem">Com quem você quer agendar?</string>
     <string name="agenda_semana_anterior">Semana anterior</string>
     <string name="agenda_proxima_semana">Próxima semana</string>
     <string name="agenda_horarios">Horários disponíveis</string>
@@ -79,7 +80,10 @@
     <string name="agenda_selecione_horario">Selecione um horário</string>
     <string name="agenda_confirmar">Confirmar agendamento</string>
     <string name="agenda_aviso_cancelamento">Cancelamento sem custo até 24 horas antes da sessão.</string>
-    <string name="agenda_confirmado_exemplo">Agendamento de exemplo: a confirmação real chega com o backend.</string>
+    <string name="agenda_sem_horarios">Nenhum horário livre neste dia. Tente outro dia ou a próxima semana.</string>
+    <string name="agenda_feriado">Feriado nacional: não há atendimento neste dia.</string>
+    <string name="agenda_sem_psicologa">Nenhuma psicóloga disponível no momento.</string>
+    <string name="agenda_sessao_agendada">Sessão agendada para %1$s às %2$s.</string>
 
     <!-- Tela Sessões -->
     <string name="sessoes_subtitulo">Acompanhe suas próximas consultas e o histórico.</string>
@@ -92,6 +96,15 @@
     <string name="sessoes_vazio_titulo">Nenhuma sessão por aqui</string>
     <string name="sessoes_vazio_texto">Quando houver sessões com este filtro, elas aparecem nesta lista.</string>
     <string name="sessoes_horario_formato">%1$s – %2$s</string>
+    <string name="sessoes_cancelar">Cancelar</string>
+    <string name="sessoes_cancelar_cd">Cancelar a sessão de %1$s às %2$s</string>
+    <string name="sessoes_cancelar_titulo">Cancelar sessão?</string>
+    <string name="sessoes_cancelar_mensagem">A sessão com %1$s em %2$s às %3$s será cancelada sem custo.</string>
+    <string name="sessoes_cancelar_mensagem_tardio">Faltam menos de 24 horas para a sessão com %1$s (%2$s às %3$s). O cancelamento ficará registrado como tardio.</string>
+    <string name="sessoes_cancelar_confirmar">Cancelar sessão</string>
+    <string name="sessoes_cancelar_voltar">Manter sessão</string>
+    <string name="sessoes_cancelada">Sessão cancelada.</string>
+    <string name="sessoes_cancelada_tardio">Sessão cancelada. Ficou registrado como cancelamento tardio.</string>
 
     <!-- Tela Jornada -->
     <string name="jornada_eyebrow">Acompanhamento terapêutico</string>

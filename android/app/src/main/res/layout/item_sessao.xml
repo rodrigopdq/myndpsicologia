@@ -94,6 +94,17 @@
 
         </LinearLayout>
 
+        <!-- Só aparece em sessão agendada que ainda não começou (RN02) -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/botaoCancelar"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:text="@string/sessoes_cancelar"
+            android:textColor="@color/terracotta_dark"
+            android:visibility="gone" />
+
     </LinearLayout>
 
 </com.google.android.material.card.MaterialCardView>

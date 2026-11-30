@@ -3,6 +3,7 @@ package br.edu.pucgoias.mynd.ui.sessoes;
 import android.content.Context;
 import android.content.res.ColorStateList;
 import android.view.LayoutInflater;
+import android.view.View;
 import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
@@ -11,6 +12,8 @@ import androidx.recyclerview.widget.DiffUtil;
 import androidx.recyclerview.widget.ListAdapter;
 import androidx.recyclerview.widget.RecyclerView;
 
+import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.time.format.TextStyle;
 import java.util.Locale;
@@ -23,10 +26,20 @@ import br.edu.pucgoias.mynd.domain.StatusSessao;
 public class SessoesAdapter extends ListAdapter<Sessao, SessoesAdapter.SessaoViewHolder> {
 
     private static final Locale PORTUGUES = Locale.forLanguageTag("pt-BR");
+    private static final ZoneId FUSO_DO_NEGOCIO = ZoneId.of("America/Sao_Paulo");
     private static final DateTimeFormatter FORMATO_HORA = DateTimeFormatter.ofPattern("HH:mm");
+    private static final DateTimeFormatter FORMATO_DIA_MES = DateTimeFormatter.ofPattern("dd/MM");
 
-    public SessoesAdapter() {
+    /** Quem usa o adapter decide o que acontece ao tocar em "Cancelar". */
+    public interface AoCancelar {
+        void cancelar(Sessao sessao);
+    }
+
+    private final AoCancelar aoCancelar;
+
+    public SessoesAdapter(AoCancelar aoCancelar) {
         super(COMPARADOR);
+        this.aoCancelar = aoCancelar;
     }
 
     @NonNull
@@ -34,7 +47,7 @@ public class SessoesAdapter extends ListAdapter<Sessao, SessoesAdapter.SessaoVie
     public SessaoViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         ItemSessaoBinding binding = ItemSessaoBinding.inflate(
                 LayoutInflater.from(parent.getContext()), parent, false);
-        return new SessaoViewHolder(binding);
+        return new SessaoViewHolder(binding, aoCancelar);
     }
 
     @Override
@@ -47,10 +60,12 @@ public class SessoesAdapter extends ListAdapter<Sessao, SessoesAdapter.SessaoVie
     static class SessaoViewHolder extends RecyclerView.ViewHolder {
 
         private final ItemSessaoBinding binding;
+        private final AoCancelar aoCancelar;
 
-        SessaoViewHolder(ItemSessaoBinding binding) {
+        SessaoViewHolder(ItemSessaoBinding binding, AoCancelar aoCancelar) {
             super(binding.getRoot());
             this.binding = binding;
+            this.aoCancelar = aoCancelar;
         }
 
         void preencher(Sessao sessao) {
@@ -68,6 +83,18 @@ public class SessoesAdapter extends ListAdapter<Sessao, SessoesAdapter.SessaoVie
                     FORMATO_HORA.format(sessao.getFim())));
 
             pintarStatus(contexto, sessao.getStatus());
+            mostrarBotaoCancelar(contexto, sessao);
+        }
+
+        /** RN02: só sessão AGENDADA que ainda não começou pode ser cancelada. */
+        private void mostrarBotaoCancelar(Context contexto, Sessao sessao) {
+            boolean podeCancelar = sessao.getStatus() == StatusSessao.AGENDADA
+                    && sessao.getInicio().isAfter(LocalDateTime.now(FUSO_DO_NEGOCIO));
+
+            binding.botaoCancelar.setVisibility(podeCancelar ? View.VISIBLE : View.GONE);
+            binding.botaoCancelar.setContentDescription(contexto.getString(R.string.sessoes_cancelar_cd,
+                    FORMATO_DIA_MES.format(sessao.getInicio()), FORMATO_HORA.format(sessao.getInicio())));
+            binding.botaoCancelar.setOnClickListener(v -> aoCancelar.cancelar(sessao));
         }
 
         private void pintarStatus(Context contexto, StatusSessao status) {
