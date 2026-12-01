@@ -5,6 +5,9 @@
     <!-- Necessária para o app conversar com a API no Render. -->
     <uses-permission android:name="android.permission.INTERNET" />
 
+    <!-- Lembrete 1 h antes da sessão (R8). No Android 13+ também é pedida em tempo de execução. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
     <application
         android:allowBackup="false"
         android:dataExtractionRules="@xml/data_extraction_rules"

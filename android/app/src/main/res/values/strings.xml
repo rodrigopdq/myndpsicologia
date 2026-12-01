@@ -54,6 +54,10 @@
     <string name="home_proxima_sessao">Próxima sessão</string>
     <string name="home_ver_agenda">Ver agenda</string>
     <string name="home_entrar_consulta">Entrar na consulta</string>
+    <string name="home_sem_proxima">Você não tem sessões agendadas. Que tal marcar a próxima na Agenda?</string>
+    <string name="home_sair">Sair da conta</string>
+    <string name="home_crp_formato">CRP %1$s</string>
+    <string name="home_consulta_em_breve">A videochamada integrada chega numa próxima versão do app.</string>
     <string name="home_acesso_rapido">Acesso rápido</string>
     <string name="home_agendar_titulo">Agendar sessão</string>
     <string name="home_agendar_desc">Escolha data e horário</string>
@@ -105,6 +109,7 @@
     <string name="sessoes_cancelar_voltar">Manter sessão</string>
     <string name="sessoes_cancelada">Sessão cancelada.</string>
     <string name="sessoes_cancelada_tardio">Sessão cancelada. Ficou registrado como cancelamento tardio.</string>
+    <string name="sessoes_offline">Você está sem conexão. Mostrando as sessões salvas no aparelho; para agendar ou cancelar, conecte-se à internet.</string>
 
     <!-- Tela Jornada -->
     <string name="jornada_eyebrow">Acompanhamento terapêutico</string>
@@ -143,4 +148,14 @@
     <string name="exemplo_psicologa_crp">Psicologia clínica · CRP 09/123456</string>
     <string name="exemplo_psicologa_abordagem">Terapia cognitivo-comportamental</string>
     <string name="exemplo_horario">15:30 – 16:20</string>
+
+
+    <!-- Lembrete de sessão (R8) -->
+    <string name="lembrete_canal_nome">Lembretes de sessão</string>
+    <string name="lembrete_permissao_negada">Sem permissão de notificação, você não receberá o lembrete 1 hora antes das sessões. Dá para ativar depois nas configurações do celular.</string>
+    <string name="lembrete_canal_descricao">Aviso 1 hora antes de cada sessão agendada.</string>
+    <string name="lembrete_titulo">Sua sessão começa em 1 hora</string>
+    <string name="lembrete_texto">Sessão com %1$s às %2$s. Separe um lugar tranquilo.</string>
+    <string name="lembrete_texto_publico">Você tem um lembrete do MYND.</string>
+
 </resources>

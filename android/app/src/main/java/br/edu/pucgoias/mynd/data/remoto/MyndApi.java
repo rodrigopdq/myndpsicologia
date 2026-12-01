@@ -6,6 +6,7 @@ import java.util.List;
 import br.edu.pucgoias.mynd.data.remoto.dto.CadastroRequest;
 import br.edu.pucgoias.mynd.data.remoto.dto.CancelamentoResponse;
 import br.edu.pucgoias.mynd.data.remoto.dto.DiaHorariosResponse;
+import br.edu.pucgoias.mynd.data.remoto.dto.JornadaResponse;
 import br.edu.pucgoias.mynd.data.remoto.dto.LoginRequest;
 import br.edu.pucgoias.mynd.data.remoto.dto.PsicologaResponse;
 import br.edu.pucgoias.mynd.data.remoto.dto.SessaoRequest;
@@ -52,6 +53,10 @@ public interface MyndApi {
     @GET("sessoes")
     Call<List<SessaoResponse>> listarSessoes();
 
+    /** Contrato 3.14. 200 com a sessão, ou 204 sem corpo quando não há próxima. */
+    @GET("sessoes/proxima")
+    Call<SessaoResponse> proximaSessao();
+
     /** Contrato 3.12. 201 com a sessão; 409/422 quando o horário já não pode ser usado (RN01). */
     @POST("sessoes")
     Call<SessaoResponse> agendar(@Body SessaoRequest corpo);
@@ -59,4 +64,11 @@ public interface MyndApi {
     /** Contrato 3.17. Sem corpo. A API aplica a RN02 e devolve se foi tardio. */
     @POST("sessoes/{id}/cancelar")
     Call<CancelamentoResponse> cancelar(@Path("id") long sessaoId);
+
+
+    // ===== Jornada =====
+
+    /** Contrato 3.25. Resumo do processo e evoluções compartilhadas (RN04). */
+    @GET("jornada")
+    Call<JornadaResponse> jornada();
 }

@@ -306,6 +306,20 @@
 
         </com.google.android.material.card.MaterialCardView>
 
+
+        <!-- Aparece quando a API responde 204: nenhuma sessão agendada -->
+        <TextView
+            android:id="@+id/textSemProxima"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_icone_rapido"
+            android:backgroundTint="@color/sage_50"
+            android:padding="16dp"
+            android:text="@string/home_sem_proxima"
+            android:textAppearance="?attr/textAppearanceBodyMedium"
+            android:textColor="@color/ink"
+            android:visibility="gone" />
+
         <!-- ===== Acesso rápido ===== -->
         <TextView
             android:layout_width="wrap_content"
@@ -540,6 +554,17 @@
             </LinearLayout>
 
         </LinearLayout>
+
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/botaoSair"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:minHeight="48dp"
+            android:text="@string/home_sair"
+            android:textColor="@color/terracotta_dark" />
 
     </LinearLayout>
 
